@@ -98,7 +98,7 @@ pip install -r requirements.txt
 **Conteúdo do `.env`:**
 
 ```ini
-OPENAI_API_KEY="sk-proj-..."
+GOOGLE_API_KEY="AIzaSy..."
 ADMIN_DEFAULT_PASS="admin123"
 
 ```
