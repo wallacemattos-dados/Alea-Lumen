@@ -1,1 +1,21 @@
+# --- Framework da Aplicação (Frontend & Backend) ---
+streamlit==1.41.1          # Cria o chat e dashboards (Task 7.1, 8.2)
 
+# --- Inteligência Artificial & LLM ---
+openai==1.59.3             # Conexão com a API da OpenAI (Task 1.3)
+tiktoken==0.8.0            # Contagem de tokens para calcular custo (Task 6.1)
+
+# --- Banco de Dados Vetorial (RAG/Memória) ---
+chromadb==0.6.0            # Banco de dados local para guardar os arquivos (Task 1.1)
+
+# --- Processamento de Documentos (RAG) ---
+langchain==0.3.14          # Facilita a leitura e "quebra" dos textos (Task 1.2)
+langchain-community==0.3.14 # Ferramentas extras do LangChain
+langchain-openai==0.2.14   # Conector específico otimizado para OpenAI
+pypdf==5.1.0               # Para ler arquivos PDF (Task 1.2)
+
+# --- Utilitários & Segurança ---
+python-dotenv==1.0.1       # Para ler a API Key do arquivo .env (Segurança)
+bcrypt==4.2.1              # Para criptografar as senhas dos usuários (Task 3.1)
+pandas==2.2.3              # Para gerar tabelas e relatórios de auditoria (Task 5.2)
+plotly==6.0.0              # Para gráficos bonitos no Dashboard (Task 6.2)
