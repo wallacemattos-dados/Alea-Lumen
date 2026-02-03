@@ -2,8 +2,8 @@
 streamlit==1.41.1          # Cria o chat e dashboards (Task 7.1, 8.2)
 
 # --- Inteligência Artificial & LLM (Google Gemini) ---
-langchain-google-genai==2.0.0    # Conector oficial do LangChain para Gemini
-google-generativeai==0.8.3       # SDK oficial do Google
+langchain-google-genai    # Conector oficial do LangChain para Gemini
+google-generativeai     # SDK oficial do Google
 
 # --- Banco de Dados Vetorial (RAG/Memória) ---
 chromadb==0.6.0            # Banco de dados local para guardar os arquivos (Task 1.1)
