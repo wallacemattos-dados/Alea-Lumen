@@ -1,6 +1,7 @@
 import getpass
 import os
 from dotenv import load_dotenv
+import shutil
 import chromadb
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
@@ -67,3 +68,11 @@ def search_context(query, k=3):
   except Exception as e:
       print(f"Erro na busca vetorial: {e}")
       return []
+  
+def clean_database():
+    '''
+    Utilitário: apaga o banco para resetar dados.
+    '''
+    if os.path.exists(PERSIST_DIRECTORY):
+        shutil.rmtree(PERSIST_DIRECTORY)
+        print("Banco de dados limpo")
