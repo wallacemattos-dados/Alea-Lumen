@@ -14,7 +14,7 @@ Esta plataforma é um *playground* corporativo seguro que permite aos colaborado
 O projeto utiliza uma arquitetura **Monolítica Modular** para facilitar o desenvolvimento rápido. Não separamos Frontend e Backend; tudo roda junto via Streamlit.
 
 * **Frontend & Backend:** [Streamlit](https://streamlit.io/)
-* **Inteligência (LLM):** OpenAI API + LangChain
+* **Inteligência (LLM):** OpenAI/Gemini API + LangChain
 * **Banco de Dados (Relacional):** SQLite (Local - para usuários/logs)
 * **Banco de Dados (Vetorial):** ChromaDB (Local - para documentos/RAG)
 
@@ -24,7 +24,7 @@ O projeto utiliza uma arquitetura **Monolítica Modular** para facilitar o desen
 
 Para evitar conflitos, cada desenvolvedor é responsável por uma pasta específica. **Não edite arquivos fora da sua responsabilidade sem avisar a equipe.**
 
-
+```text
 alea-lumen/
 │
 ├── .gitignore             # Arquivos ignorados pelo Git (NUNCA remova .env daqui)
@@ -38,23 +38,23 @@ alea-lumen/
 ├── database/              # Persistência de Dados
 │   ├── init_db.py         # Script para criar tabelas iniciais (Rodar 1x)
 │   ├── connection.py      # Conexão com SQLite
-│   └── vector_store.py    # 🧠 Lógica do ChromaDB 
+│   └── vector_store.py    # 🧠 Lógica do ChromaDB (Dev 1)
 │
 ├── services/              # Regras de Negócio (O "Cérebro")
-│   ├── auth_service.py    # 🔐 Login e Permissões 
-│   ├── llm_service.py     # 🤖 Chamadas à OpenAI 
-│   ├── document_service.py# 📄 Processamento de PDF 
-│   └── audit_service.py   # 📊 Logs e Custos 
+│   ├── auth_service.py    # 🔐 Login e Permissões (Dev 2)
+│   ├── llm_service.py     # 🤖 Chamadas à OpenAI (Dev 1)
+│   ├── document_service.py# 📄 Processamento de PDF (Dev 1)
+│   └── audit_service.py   # 📊 Logs e Custos (Dev 4)
 │
 ├── ui/                    # Interface Visual (Telas)
-│   ├── login_ui.py        # Tela de Login 
-│   ├── chat_ui.py         # 💬 Tela de Chat Principal 
-│   ├── admin_ui.py        # Painel Admin 
-│   └── compliance_ui.py   # Dashboard Auditoria 
+│   ├── login_ui.py        # Tela de Login (Dev 2)
+│   ├── chat_ui.py         # 💬 Tela de Chat Principal (Dev 3)
+│   ├── admin_ui.py        # Painel Admin (Dev 2)
+│   └── compliance_ui.py   # Dashboard Auditoria (Dev 4)
 │
 └── utils/                 # Funções auxiliares genéricas
     └── helpers.py         # Formatadores de texto, validadores, etc.
-
+```
 
 ## ⚙️ Instalação e Setup (Passo a Passo)
 
