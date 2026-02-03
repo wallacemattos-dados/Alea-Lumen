@@ -7,6 +7,7 @@ google-generativeai     # SDK oficial do Google
 
 # --- Banco de Dados Vetorial (RAG/Memória) ---
 chromadb==0.6.0            # Banco de dados local para guardar os arquivos (Task 1.1)
+langchain-chroma
 
 # --- Processamento de Documentos (RAG) ---
 langchain==0.3.14          # Facilita a leitura e "quebra" dos textos (Task 1.2)

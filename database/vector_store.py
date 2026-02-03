@@ -14,13 +14,10 @@ def get_vectorstore():
     Inicializa ou carrega o banco de dados vetorial (ChromaDB).
     Usa o Gemini para criar os 'embeddings' (representação numérica do texto).
     """
-  if not os.environ.get("GOOGLE_API_KEY"):
-  os.environ["GOOGLE_API_KEY"] = getpass.getpass("Enter API key for Google Gemini: ")
+  if not os.environ.get("GOOGLE_API_KEY"): 
+      os.environ["GOOGLE_API_KEY"] = getpass.getpass("Enter API key for Google Gemini: ")
 
-  embedding_function = GoogleGenerativeAIEmbeddings(
-    model="models/embedding-001,",
-    google_api_key=os.getenv=(GOOGLE_API_KEY)
-  )
+  embedding_function = GoogleGenerativeAIEmbeddings(model="models/embedding-001", google_api_key=(GOOGLE_API_KEY))
 
   vectorstore = Chroma(
     collection_name="corporate_docs",
@@ -49,10 +46,10 @@ def add_documents_to_db(texts, metadatas=None):
         
         # Adiciona ao banco (Isso gera os arquivos na pasta chroma_db)
         db.add_documents(docs)
-        print(f"✅ Sucesso: {len(texts)} chunks adicionados ao banco vetorial.")
+        print(f"Sucesso: {len(texts)} chunks adicionados ao banco vetorial.")
         return True
   except Exception as e:
-        print(f"❌ Erro ao adicionar documentos: {e}")
+        print(f"Erro ao adicionar documentos: {e}")
         return False
 
 
