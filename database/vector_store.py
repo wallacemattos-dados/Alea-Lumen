@@ -8,6 +8,8 @@ from langchain_chroma import Chroma
 from langchain_core.documents import Document
 
 PERSIST_DIRECTORY = "./chroma_db"
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
 
 def get_vectorstore():
   """
