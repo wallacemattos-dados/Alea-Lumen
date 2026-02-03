@@ -1,5 +1,6 @@
 import getpass
 import os
+import chromadb
 if not os.environ.get("GOOGLE_API_KEY"):
   os.environ["GOOGLE_API_KEY"] = getpass.getpass("Enter API key for Google Gemini: ")
 
@@ -26,3 +27,12 @@ def get_vectorstore():
   )
 
   return vectorstore
+
+def add_documents_to_db(texts, metadatas=None):
+  '''
+    Recebe uma lista de textos e salva no banco.
+  '''
+  db = get_vectorstore()
+  docs = [Document(page_content=t, metadata=m) for t, m in zip(texts, metadatas)]
+  db.add_documents(docs)
+  print(f" {len(texts)} trechos adicionados ao banco.")
