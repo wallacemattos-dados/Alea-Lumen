@@ -36,3 +36,13 @@ def add_documents_to_db(texts, metadatas=None):
   docs = [Document(page_content=t, metadata=m) for t, m in zip(texts, metadatas)]
   db.add_documents(docs)
   print(f" {len(texts)} trechos adicionados ao banco.")
+
+def search_context(query, k=3):
+  '''
+  Busca os 3 trechos mais parecidos com a pergunta do usuário
+  '''
+  db = get_vectorstore()
+  results = db.similarity_search(query, k=k)
+  
+  return results
+  
