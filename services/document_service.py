@@ -28,3 +28,21 @@ def process_upload_file(uploaded_file):
         chunks = text_splitter.split_text(text)
         if not chunks:
             return {"status": "error", "message": "Não foi possível dividir o texto em chunks."}
+        
+        #3. Prepara Metadados
+        filename = uploaded_file.name
+        metadatas = [{"source": filename, "chunk_index": i} for i in range(len(chunks))]
+
+        #4. Salvar no Banco
+        success = add_documents_to_db(chunks, metadatas)
+
+        if success:
+            return {
+                "status": "success",
+                "message": f"Processado com Sucesso!",
+                "details": f"Arquivo '{filename}' gerou {len(chunks)} fragmentos de conhecimento."
+            }
+        else:
+            return {"status": "error", "message": "Falha ao salvar no banco de dados."}
+    except Exception as e:
+        return {"status": "error", "message": f"Erro interno ao processar arquivo: {str(e)}"}
