@@ -1,4 +1,33 @@
 import datetime
+import os
+from dotenv import load_dotenv
+from langchain_google_genai import GoogleGenerativeAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from database.vector_store import search_context
+
+load.dotenv()
+
+def get_ai_response(user_query, system_instruction=None):
+    '''
+    Orquestra o fluxo de RAG:
+    1. Busca Contexto no banco vetorial
+    2. Monta o Prompt com os documentos encontrados
+    3. Envia para o Gemini gerar a resposta
+    '''
+    api_key = os.getenv(GOOGLE_API_KEY)
+    if not api_key:
+        return "Erro: GOOGLE_API_KEY não configurada no arquivo .env"
+    try:      
+        # 1. Busca o contexto a partir dos 4 trechos mais relevantes      
+        docs = search_context(user_query, k=4)
+        if docs:
+            context_text = "\n\n".join([doc.page_content for doc in docs])
+            sources = list(set([doc.metadata.get('source', 'Desconhecido') for doc in docs]))
+            source_note = f"\n\n(Fontes utilizadas: {', '.join(sources)})"
+        else:
+            context_text = "Nenhum documento específico encontrado no banco de dados."
+            source_note = ""
 
 
 
