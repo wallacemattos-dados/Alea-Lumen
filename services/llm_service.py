@@ -59,6 +59,16 @@ def get_ai_response(user_query, system_instruction=None):
 
         prompt = ChatPromptTemplate.from_template(template)
 
+        #4. Execução
+        chain = prompt | llm | StrOutputParser()
+        response = chain.invoke({
+            "system_instruction": system_instruction,
+            "context": context_text,
+            "query": user_query
+        })
+        return response + source_note
+    except Exception as e:
+        return f"Erro ao gerar resposta: {str(e)}"
 
 
 def log_interaction(user_id=None, context=None, response=None, attachments=None):
