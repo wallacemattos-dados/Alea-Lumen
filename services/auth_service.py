@@ -1,6 +1,8 @@
 import bcrypt
 from database import connection
 
+current_user = None
+
 def hash_password(password: str) -> str:
     '''
     Essa função recebe uma senha em texto simples e retorna a senha
@@ -33,44 +35,6 @@ def verificar_password(password: str, hashed: str) -> bool:
         hashed.encode("utf-8")
     )
 
-def criar_usuario(email: str, password: str, usuario: int, setor: str):
-    '''
-    Essa função verifica se o email já está cadastrado e cria um novo usuário
-    no banco de dados com a senha hasheada.
-
-    Argumentos:
-    email -- O email do usuário.
-    password -- A senha em texto simples do usuário.
-    usuario -- O nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).
-    setor -- O setor do usuário.
-    Retorna:
-    None -- Insere o novo usuário no banco de dados.
-    '''
-    with connection.get_connection() as conn:
-            cursor = conn.cursor()
-
-            # 🔍 Verifica se o email já existe
-            cursor.execute(
-                "SELECT 1 FROM users WHERE email = ?",
-                (email,)
-            )
-            if cursor.fetchone():
-                return {
-                    "success": False,
-                    "message": "Usuário já está cadastrado"
-                }
-
-            hashed_password = hash_password(password)
-            cursor.execute("""
-                INSERT INTO users (email, password, usuario, setor)
-                VALUES (?, ?, ?, ?)
-            """, (email, hashed_password, usuario, setor))
-            conn.commit()
-            return {
-                "success": True,
-                "message": "Usuário criado com sucesso"
-            }
-
 def login(email: str, password: str):
     '''
     Essa função verifica as credenciais do usuário para login.
@@ -81,6 +45,7 @@ def login(email: str, password: str):
     Retorna:
     Um dicionário com os dados do usuário se as credenciais forem válidas, None caso contrário.
     '''
+    global current_user
     with connection.get_connection() as conn:
         user = conn.execute(
             "SELECT * FROM users WHERE email = ?",
@@ -110,7 +75,6 @@ def login(email: str, password: str):
     else:
         return None
 
-    global current_user
     current_user = user["email"]
     return {
         "id": user["id"],
@@ -156,3 +120,92 @@ def current_user_info():
         "setor": user["setor"],
         "usuario": user["usuario"]
     }
+
+def criar_usuario(email: str, password: str, usuario: int, setor: str):
+    '''
+    Essa função verifica se o email já está cadastrado e cria um novo usuário
+    no banco de dados com a senha hasheada.
+
+    Argumentos:
+    email -- O email do usuário.
+    password -- A senha em texto simples do usuário.
+    usuario -- O nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).
+    setor -- O setor do usuário.
+    Retorna:
+    None -- Insere o novo usuário no banco de dados.
+    '''
+    with connection.get_connection() as conn:
+            cursor = conn.cursor()
+
+            # 🔍 Verifica se o email já existe
+            cursor.execute(
+                "SELECT 1 FROM users WHERE email = ?",
+                (email,)
+            )
+            if cursor.fetchone():
+                return {
+                    "success": False,
+                    "message": "Usuário já está cadastrado"
+                }
+
+            hashed_password = hash_password(password)
+            cursor.execute("""
+                INSERT INTO users (email, password, usuario, setor)
+                VALUES (?, ?, ?, ?)
+            """, (email, hashed_password, usuario, setor))
+            conn.commit()
+            return {
+                "success": True,
+                "message": "Usuário criado com sucesso"
+            }
+
+def listar_usuarios():
+    '''
+    Essa função retorna uma lista de todos os usuários cadastrados no banco de dados.
+
+    Retorna:
+    Uma lista de dicionários, cada um contendo as informações de um usuário.
+    '''
+    with connection.get_connection() as conn:
+        users = conn.execute(
+            "SELECT id, email, setor, usuario FROM users"
+            ).fetchall()
+
+    return [dict(u) for u in users]
+
+def atualizar_usuario(user_id: int, email: str, usuario: int, setor: str):
+    '''
+    Essa função atualiza as informações de um usuário existente no banco de dados.
+
+    Argumentos:
+    user_id -- O ID do usuário a ser atualizado.
+    email -- O novo email do usuário.
+    usuario -- O novo nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).
+    setor -- O novo setor do usuário.
+    Retorna:
+    None -- Atualiza as informações do usuário no banco de dados.
+    '''
+    with connection.get_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE users
+            SET email = ?, usuario = ?, setor = ?
+            WHERE id = ?
+        """, (email, usuario, setor, user_id))
+        conn.commit()
+
+def deletar_usuario(user_id: int):
+    '''
+    Essa função deleta um usuário existente no banco de dados.
+
+    Argumentos:
+    user_id -- O ID do usuário a ser deletado.
+    Retorna:
+    None -- Deleta o usuário do banco de dados.
+    '''
+    with connection.get_connection() as conn:
+        conn.execute("""
+            DELETE FROM users
+            WHERE id = ?
+        """, (user_id,))
+        conn.commit()
