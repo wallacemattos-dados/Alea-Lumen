@@ -189,7 +189,7 @@ def require_admin():
         if not login_result["success"]:
             return json.dumps(login_result)
 
-        user = login_result["user"]
+        user = json.loads(login_result["user"])
         if user["usuario"] != 0:
             return json.dumps({
                 "success": False,
@@ -295,12 +295,12 @@ def listar_usuarios():
             "message": "Erro interno ao buscar usuários"
         })
 
-def atualizar_usuario(user_id: int, email: str, usuario: int, setor: str):
+def atualizar_usuario(target_user_id: int, email: str, password: str, usuario: int, setor: str):
     '''
     Essa função atualiza as informações de um usuário existente no banco de dados.
 
     Argumentos:
-    user_id -- O ID do usuário a ser atualizado.
+    target_user_id -- O ID do usuário a ser atualizado.
     email -- O novo email do usuário.
     usuario -- O novo nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).
     setor -- O novo setor do usuário.
@@ -315,9 +315,9 @@ def atualizar_usuario(user_id: int, email: str, usuario: int, setor: str):
             cursor = conn.cursor()
             cursor.execute("""
                 UPDATE users
-                SET email = ?, usuario = ?, setor = ?
+                SET email = ?, password = ?, usuario = ?, setor = ?
                 WHERE id = ?
-            """, (email, usuario, setor, user_id))
+            """, (email, hash_password(password), usuario, setor, target_user_id))
             conn.commit()
         return json.dumps({
             "success": True,
@@ -333,12 +333,12 @@ def atualizar_usuario(user_id: int, email: str, usuario: int, setor: str):
             "message": "Erro interno ao atualizar usuário"
         })
 
-def verificar_deletar_usuario(user_id: int) -> bool:
+def verificar_deletar_usuario(target_user_id: int) -> bool:
     '''
     Essa função verifica se um usuário pode ser deletado.
 
     Argumentos:
-    user_id -- O ID do usuário a ser verificado.
+    target_user_id -- O ID do usuário a ser verificado.
     Retorna:
     True se o usuário puder ser deletado, False caso contrário.
     '''
@@ -350,7 +350,7 @@ def verificar_deletar_usuario(user_id: int) -> bool:
             
             user_to_exclude = conn.execute(
                 "SELECT usuario FROM users WHERE id = ?",
-                (user_id,)
+                (target_user_id,)
             ).fetchone()
 
             if not user_to_exclude:
@@ -368,16 +368,16 @@ def verificar_deletar_usuario(user_id: int) -> bool:
     except Exception as e:
         log_error(
             action="verificar_deletar_usuario",
-            message=f"Erro ao verificar se o usuário {user_id} pode ser deletado",
+            message=f"Erro ao verificar se o usuário {target_user_id} pode ser deletado",
             details=str(e))
         return False
 
-def deletar_usuario(user_id: int):
+def deletar_usuario(target_user_id: int):
     '''
     Essa função deleta um usuário existente no banco de dados.
 
     Argumentos:
-    user_id -- O ID do usuário a ser deletado.
+    target_user_id -- O ID do usuário a ser deletado.
     Retorna:
     None -- Deleta o usuário do banco de dados.
     '''
@@ -385,7 +385,7 @@ def deletar_usuario(user_id: int):
     if not auth["success"]:
         return json.dumps(auth)
     try: 
-        if not verificar_deletar_usuario(user_id):
+        if not verificar_deletar_usuario(target_user_id):
             return json.dumps({
                 "success": False,
                 "message": "Não é permitido deletar este usuário"
@@ -395,7 +395,7 @@ def deletar_usuario(user_id: int):
             conn.execute("""
                 DELETE FROM users
                 WHERE id = ?
-            """, (user_id,))
+            """, (target_user_id,))
             conn.commit()
         return json.dumps({
             "success": True,
@@ -404,7 +404,7 @@ def deletar_usuario(user_id: int):
     except Exception as e:
         log_error(
             action="deletar_usuario",
-            message=f"Erro ao deletar usuário {user_id}",
+            message=f"Erro ao deletar usuário {target_user_id}",
             details=str(e))
         return json.dumps({
             "success": False,
