@@ -87,5 +87,3 @@ def log_interaction(user_id=None, context=None, response=None, attachments=None)
     # Banco de dados
     # save_to_db(log_entry) 
     return log_entry
-
-
