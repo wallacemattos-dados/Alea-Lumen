@@ -10,7 +10,6 @@ import pandas as pd
 
 
 
-
 def gerar_tabela_ranking_custos(dados_uso):
     """
     Gera uma tabela consolidada de custos por setor, 
@@ -65,4 +64,8 @@ def gerar_tabela_ranking_custos(dados_uso):
 
     return tabela_ranking
 #oioioi
+
+
+
+
 
