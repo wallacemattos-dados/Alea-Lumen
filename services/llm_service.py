@@ -29,6 +29,36 @@ def get_ai_response(user_query, system_instruction=None):
             context_text = "Nenhum documento específico encontrado no banco de dados."
             source_note = ""
 
+        #2. Configuração do modelo (Google Gemini)
+        llm = ChatGoogleGenerativeAI(
+            model="gemini-1.5-flash",
+            temperature=0.2,
+            google_api_key=api_key,
+            max_retries=2
+        )
+
+        #3. Definição do Prompt.
+        if not system_instruction:
+            system_instruction = (
+                "Você é o assistente virtual corporativo 'Alea-Lumen'. "
+                "Responda de forma profissional e direta."
+            )
+        
+        template = """
+        {system_instruction}
+
+        Use EXCLUSIVAMENTE o contexto abaixo para responder à pergunta do usuário.
+        Se a resposta não estiver no contexto, diga que não encontrou a informação nos documentos.
+        
+        --- CONTEXTO ---
+        {context}
+        ----------------
+        
+        Pergunta do Usuário: {query}
+        """
+
+        prompt = ChatPromptTemplate.from_template(template)
+
 
 
 def log_interaction(user_id=None, context=None, response=None, attachments=None):
