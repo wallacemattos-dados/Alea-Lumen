@@ -17,6 +17,21 @@ with get_connection() as conn:
 
 with get_connection() as conn:
     cursor = conn.cursor()
+    #create a table
+    cursor.execute('''
+            CREATE TABLE IF NOT EXISTS logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER,
+                action TEXT NOT NULL,
+                message TEXT NOT NULL,
+                details TEXT,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+        ''')
+    conn.commit()
+
+with get_connection() as conn:
+    cursor = conn.cursor()
     admin_exists = cursor.execute(
         "SELECT 1 FROM users WHERE usuario = 0"
     ).fetchone()
