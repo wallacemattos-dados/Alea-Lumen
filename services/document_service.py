@@ -18,5 +18,13 @@ def process_upload_file(uploaded_file):
         if not text.strip():
             return {"status": "error", "message": "O PDF parece estar vazio ou é uma imagem (sem texto selecionável)."}
         
-       
-        
+        #2. Divisor de Texto do PDF
+        # Chunk size 1000 caracteres (~200 palavras) com overlap de 100 para manter contexto
+        text_splitter = RecursiveCharacterTextSplitter(
+            chunk_size=1000,
+            chunk_overlap=100,
+            separators=["\n\n", "\n", ". ", " ", ""]
+        )
+        chunks = text_splitter.split_text(text)
+        if not chunks:
+            return {"status": "error", "message": "Não foi possível dividir o texto em chunks."}
