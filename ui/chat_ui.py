@@ -2,10 +2,16 @@ from __future__ import annotations
 
 import html
 import json
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 import streamlit as st
+
+from services.export_data import (
+    export_csv_extract_to_csv_bytes,
+    export_csv_extract_to_json_bytes,
+)
 
 APP_TITLE = "Alea Lumen - Chat"
 
@@ -112,7 +118,8 @@ def apply_theme(dark_mode: bool) -> None:
         border-radius: 10px;
       }}
 
-      section[data-testid="stSidebar"] .stButton > button {{
+      section[data-testid="stSidebar"] .stButton > button,
+      section[data-testid="stSidebar"] .stDownloadButton > button {{
         border-radius: 10px;
         border: 1px solid var(--border);
         background: var(--panel-strong);
@@ -650,6 +657,39 @@ def render_sidebar() -> None:
                 st.code(st.session_state.csv_context, language="json" if mode == "json" else "text")
             else:
                 st.caption("Contexto desativado.")
+
+        export_name = "dados_extraidos.csv"
+        if uploaded_file is not None:
+            base_name = Path(uploaded_file.name).stem or "dados"
+            export_name = f"{base_name}_extraido.csv"
+
+        if mode == "json":
+            export_bytes = export_csv_extract_to_json_bytes(
+                df,
+                selected_columns=selected_columns,
+                max_rows=max_rows,
+                encoding=encoding,
+            )
+            export_name = export_name.replace(".csv", ".json")
+            export_label = "Exportar dados extraidos (JSON)"
+            export_mime = "application/json"
+        else:
+            export_bytes = export_csv_extract_to_csv_bytes(
+                df,
+                selected_columns=selected_columns,
+                max_rows=max_rows,
+                encoding=encoding,
+            )
+            export_label = "Exportar dados extraidos (CSV)"
+            export_mime = "text/csv"
+
+        st.download_button(
+            export_label,
+            data=export_bytes,
+            file_name=export_name,
+            mime=export_mime,
+            disabled=df.empty,
+        )
 
 
 def render_chat() -> None:

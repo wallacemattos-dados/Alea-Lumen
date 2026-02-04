@@ -8,12 +8,43 @@
         "documentation": {}
     },
     {
-        "label": "html",
-        "kind": 6,
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
         "isExtraImport": true,
-        "importPath": "html",
-        "description": "html",
-        "detail": "html",
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
         "documentation": {}
     },
     {
@@ -23,6 +54,39 @@
         "importPath": "json",
         "description": "json",
         "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Mapping",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
         "documentation": {}
     },
     {
@@ -75,12 +139,127 @@
         "documentation": {}
     },
     {
+        "label": "html",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "html",
+        "description": "html",
+        "detail": "html",
+        "documentation": {}
+    },
+    {
         "label": "streamlit",
         "kind": 6,
         "isExtraImport": true,
         "importPath": "streamlit",
         "description": "streamlit",
         "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "export_csv_extract_to_csv_bytes",
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "isExtraImport": true,
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "export_csv_extract_to_json_bytes",
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "isExtraImport": true,
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "dataframe_to_csv_bytes",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def dataframe_to_csv_bytes(\n    df: pd.DataFrame, *, encoding: str = DEFAULT_ENCODING, include_index: bool = False\n) -> bytes:\n    return df.to_csv(index=include_index).encode(encoding)\ndef build_csv_extract(\n    df: pd.DataFrame | None,\n    *,\n    selected_columns: Sequence[str] | None = None,\n    max_rows: int | None = None,\n) -> pd.DataFrame:",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "build_csv_extract",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def build_csv_extract(\n    df: pd.DataFrame | None,\n    *,\n    selected_columns: Sequence[str] | None = None,\n    max_rows: int | None = None,\n) -> pd.DataFrame:\n    if df is None:\n        return pd.DataFrame()\n    active_columns = list(selected_columns) if selected_columns else list(df.columns)\n    work_df = df[active_columns].copy()",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "export_csv_extract_to_csv_bytes",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def export_csv_extract_to_csv_bytes(\n    df: pd.DataFrame | None,\n    *,\n    selected_columns: Sequence[str] | None = None,\n    max_rows: int | None = None,\n    encoding: str = DEFAULT_ENCODING,\n    include_index: bool = False,\n) -> bytes:\n    extract_df = build_csv_extract(\n        df, selected_columns=selected_columns, max_rows=max_rows",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "export_csv_extract_to_json_bytes",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def export_csv_extract_to_json_bytes(\n    df: pd.DataFrame | None,\n    *,\n    selected_columns: Sequence[str] | None = None,\n    max_rows: int | None = None,\n    encoding: str = DEFAULT_ENCODING,\n    indent: int = 2,\n) -> bytes:\n    extract_df = build_csv_extract(\n        df, selected_columns=selected_columns, max_rows=max_rows",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "export_session_to_csv",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def export_session_to_csv(\n    session_state: Mapping[str, Any],\n    *,\n    encoding: str = DEFAULT_ENCODING,\n    include_meta: bool = True,\n    include_index: bool = False,\n) -> bytes:\n    \"\"\"Export session messages to a CSV payload.\"\"\"\n    messages = session_state.get(\"messages\", []) or []\n    rows: list[dict[str, Any]] = []",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "export_db_table_to_csv",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def export_db_table_to_csv(\n    conn: Any,\n    table: str,\n    *,\n    schema: str | None = None,\n    columns: Sequence[str] | None = None,\n    where: str | None = None,\n    params: Mapping[str, Any] | Sequence[Any] | None = None,\n    encoding: str = DEFAULT_ENCODING,\n    include_index: bool = False,",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "export_db_table_to_file",
+        "kind": 2,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "def export_db_table_to_file(\n    conn: Any,\n    table: str,\n    output_path: str | Path,\n    *,\n    schema: str | None = None,\n    columns: Sequence[str] | None = None,\n    where: str | None = None,\n    params: Mapping[str, Any] | Sequence[Any] | None = None,\n    encoding: str = DEFAULT_ENCODING,",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_ENCODING",
+        "kind": 5,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "DEFAULT_ENCODING = \"utf-8\"\n_IDENTIFIER_RE = re.compile(r\"^[A-Za-z_][A-Za-z0-9_]*$\")\ndef _validate_identifier(name: str, *, label: str) -> str:\n    if not _IDENTIFIER_RE.match(name):\n        raise ValueError(f\"Invalid {label} identifier: {name!r}\")\n    return name\ndef _quote_identifier(name: str) -> str:\n    return f'\"{name}\"'\ndef _qualified_table_name(table: str, schema: str | None = None) -> str:\n    if schema:",
+        "detail": "services.export_data",
+        "documentation": {}
+    },
+    {
+        "label": "_IDENTIFIER_RE",
+        "kind": 5,
+        "importPath": "services.export_data",
+        "description": "services.export_data",
+        "peekOfCode": "_IDENTIFIER_RE = re.compile(r\"^[A-Za-z_][A-Za-z0-9_]*$\")\ndef _validate_identifier(name: str, *, label: str) -> str:\n    if not _IDENTIFIER_RE.match(name):\n        raise ValueError(f\"Invalid {label} identifier: {name!r}\")\n    return name\ndef _quote_identifier(name: str) -> str:\n    return f'\"{name}\"'\ndef _qualified_table_name(table: str, schema: str | None = None) -> str:\n    if schema:\n        schema = _validate_identifier(schema, label=\"schema\")",
+        "detail": "services.export_data",
         "documentation": {}
     },
     {
@@ -252,6 +431,15 @@
         "description": "ui.chat_ui",
         "peekOfCode": "APP_TITLE = \"Alea Lumen - Chat\"\ndef init_session_state() -> None:\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:\n        st.session_state.csv_context = \"\"",
         "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def main() -> None:\n    _ensure_project_root_on_path()\n    from ui.chat_ui import main as chat_main\n    chat_main()\nif __name__ == \"__main__\":\n    main()",
+        "detail": "app",
         "documentation": {}
     }
 ]
