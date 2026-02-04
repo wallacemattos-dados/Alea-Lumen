@@ -6,6 +6,9 @@ from datetime import datetime
 from llm_service import log_interaction
 
 #Integrando a document_service com o sistema de analytics de contexto
+#Aqui estámos contabilizando os contextos acessados sem armazenar dados dos usuários
+#Estamos puxando os dados de llm_service.py para registrar as interações
+
 
 class ContextAnalytics:
     """
@@ -155,4 +158,7 @@ def show_context_report():
         print(f"Contexto: {item['contexto'][:40]:<40} | Acessos: {item['acessos']:>5}")
     
     print("="*60 + "\n")
-    #oi
+    
+    return stats
+
+
