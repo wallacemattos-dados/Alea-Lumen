@@ -35,8 +35,8 @@ def verificar_password(password: str, hashed: str) -> bool:
 
 def criar_usuario(email: str, password: str, usuario: int, setor: str):
     '''
-    Essa função cria um novo usuário no banco de dados com a senha
-    hasheada.
+    Essa função verifica se o email já está cadastrado e cria um novo usuário
+    no banco de dados com a senha hasheada.
 
     Argumentos:
     email -- O email do usuário.
@@ -46,11 +46,113 @@ def criar_usuario(email: str, password: str, usuario: int, setor: str):
     Retorna:
     None -- Insere o novo usuário no banco de dados.
     '''
-    hashed_password = hash_password(password)
     with connection.get_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute('''
-            INSERT INTO users (email, password, usuario, setor)
-            VALUES (?, ?, ?, ?)
-        ''', (email, hashed_password, usuario, setor))
-        conn.commit()
+            cursor = conn.cursor()
+
+            # 🔍 Verifica se o email já existe
+            cursor.execute(
+                "SELECT 1 FROM users WHERE email = ?",
+                (email,)
+            )
+            if cursor.fetchone():
+                return {
+                    "success": False,
+                    "message": "Usuário já está cadastrado"
+                }
+
+            hashed_password = hash_password(password)
+            cursor.execute("""
+                INSERT INTO users (email, password, usuario, setor)
+                VALUES (?, ?, ?, ?)
+            """, (email, hashed_password, usuario, setor))
+            conn.commit()
+            return {
+                "success": True,
+                "message": "Usuário criado com sucesso"
+            }
+
+def login(email: str, password: str):
+    '''
+    Essa função verifica as credenciais do usuário para login.
+
+    Argumentos:
+    email -- O email do usuário.
+    password -- A senha em texto simples do usuário.
+    Retorna:
+    Um dicionário com os dados do usuário se as credenciais forem válidas, None caso contrário.
+    '''
+    with connection.get_connection() as conn:
+        user = conn.execute(
+            "SELECT * FROM users WHERE email = ?",
+            (email,)
+        ).fetchone()
+
+    # Não revela se foi email ou senha
+    if not user:
+        return None
+
+    if not verificar_password(password, user["password"]):
+        return None
+
+    # Permissões e front
+    if user["usuario"] == 0:
+        role = "ADMIN"
+        front = "/admin"
+        can_write = True
+    elif user["usuario"] == 1:
+        role = "NORMAL"
+        front = "/user"
+        can_write = True
+    elif user["usuario"] == 2:
+        role = "COMPLIANCE"
+        front = "/compliance"
+        can_write = False
+    else:
+        return None
+
+    global current_user
+    current_user = user["email"]
+    return {
+        "id": user["id"],
+        "email": user["email"],
+        "setor": user["setor"],
+        "role": role,
+        "can_write": can_write,
+        "front": front
+    }
+
+def logout():
+    '''
+    Essa função realiza o logout do usuário atualmente logado.
+
+    Retorna:
+    None -- Limpa a variável global que armazena o usuário logado.
+    '''
+    global current_user
+    current_user = None
+
+def current_user_info():
+    '''
+    Essa função retorna as informações do usuário atualmente logado.
+
+    Retorna:
+    Um dicionário com as informações do usuário logado, ou None se nenhum usuário estiver logado.
+    '''
+    if not current_user:
+        return None
+
+    with connection.get_connection() as conn:
+        user = conn.execute(
+            "SELECT * FROM users WHERE email = ?",
+            (current_user,)
+        ).fetchone()
+
+    if not user:
+        return None
+
+    return {
+        "id": user["id"],
+        "email": user["email"],
+        "setor": user["setor"],
+        "usuario": user["usuario"]
+    }
