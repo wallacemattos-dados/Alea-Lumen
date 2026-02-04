@@ -97,5 +97,9 @@ def log_interaction(user_id=None, context=None, response=None, attachments=None)
     
     # Aqui entraria o código para salvar no banco SQL futuramente
     # print(f"LOG: {log_entry}") # Descomente para debug
+<<<<<<< Updated upstream
+    return log_entry
+>>>>>>> Stashed changes
+=======
     return log_entry
 >>>>>>> Stashed changes
