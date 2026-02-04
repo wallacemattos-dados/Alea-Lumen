@@ -1,6 +1,8 @@
-
-import json
 import os
+from pypdf import PdfReader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from database.vector_store import add_documents_to_db
+import json
 from collections import defaultdict
 from datetime import datetime
 from llm_service import log_interaction
