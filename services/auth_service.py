@@ -194,7 +194,40 @@ def atualizar_usuario(user_id: int, email: str, usuario: int, setor: str):
         """, (email, usuario, setor, user_id))
         conn.commit()
 
-def deletar_usuario(user_id: int):
+def verificar_deletar_usuario(user_id: int) -> bool:
+    '''
+    Essa função verifica se um usuário pode ser deletado.
+
+    Argumentos:
+    user_id -- O ID do usuário a ser verificado.
+    Retorna:
+    True se o usuário puder ser deletado, False caso contrário.
+    '''
+    with connection.get_connection() as conn:
+        total_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        if total_users <= 1:
+            return False
+        
+        user_to_exclude = conn.execute(
+            "SELECT usuario FROM users WHERE id = ?",
+            (user_id,)
+        ).fetchone()
+
+        if not user_to_exclude:
+            return False
+        
+        is_admin = user_to_exclude["usuario"] == 0
+
+        if is_admin:
+            admin_count = conn.execute(
+                "SELECT COUNT(*) FROM users WHERE usuario = 0"
+            ).fetchone()[0]
+            if admin_count <= 1:
+                return False
+
+    return True
+
+def deletar_usuario(user_id: int) -> bool:
     '''
     Essa função deleta um usuário existente no banco de dados.
 
@@ -203,9 +236,13 @@ def deletar_usuario(user_id: int):
     Retorna:
     None -- Deleta o usuário do banco de dados.
     '''
+    if not verificar_deletar_usuario(user_id):
+        return False
+    
     with connection.get_connection() as conn:
         conn.execute("""
             DELETE FROM users
             WHERE id = ?
         """, (user_id,))
         conn.commit()
+    return True
