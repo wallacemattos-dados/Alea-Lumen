@@ -1,19 +1,43 @@
 import bcrypt
 import json
+import jwt
+import datetime
 from database import connection
 
-current_user = None
+# Em produção, mova isso para o seu config/settings.py (carregando do .env)
+SECRET_KEY = "sua_chave_secreta_super_segura_123"
+ALGORITHM = "HS256"
 
-def log_error(action: str, message: str, details: str = None):
+def create_token(user: dict) -> str:
+    """Gera um token JWT válido por 24 horas"""
+    payload = {
+        "id": user["id"],
+        "email": user["email"],
+        "role": user["role"],
+        "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=24)
+    }
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+def decode_token(token: str):
+    """Valida o token e retorna os dados ou None se inválido/expirado"""
     try:
-        user = current_user_info()
-        user_id = user["id"] if user else None
+        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+    except (jwt.ExpiredSignatureError, jwt.InvalidTokenError):
+        return None
+
+def log_error(action: str, message: str, details: str = None, token: str = None):
+    try:
+        user_id = None
+        if token:
+            data = decode_token(token)
+            if data:
+                user_id = data["id"]
 
         with connection.get_connection() as conn:
             conn.execute("""
-                INSERT INTO logs (user_id, action, message, details)
-                VALUES (?, ?, ?, ?)
-            """, (user_id, action, message, details))
+                INSERT INTO logs (user_id, action, message, details, created_at)
+                VALUES (?, ?, ?, ?, ?)
+            """, (user_id, action, message, details, datetime.datetime.now()))
             conn.commit()
 
     except Exception:
@@ -62,7 +86,6 @@ def login(email: str, password: str):
     Retorna:
     Um dicionário com os dados do usuário se as credenciais forem válidas, None caso contrário.
     '''
-    global current_user
     try: 
         with connection.get_connection() as conn:
             user = conn.execute(
@@ -82,35 +105,25 @@ def login(email: str, password: str):
                 "success": False,
                 "message": "Senha inválida"
             })
-
-        # Permissões e front
-        if user["usuario"] == 0:
-            role = "ADMIN"
-            front = "/admin"
-            can_write = True
-        elif user["usuario"] == 1:
-            role = "NORMAL"
-            front = "/user"
-            can_write = True
-        elif user["usuario"] == 2:
-            role = "COMPLIANCE"
-            front = "/compliance"
-            can_write = False
-        else:
-            return json.dumps({
-                "success": False,
-                "message": "Nível de usuário inválido"
-            })
-
-        current_user = user["email"]
-        return json.dumps({
-            "success": True,
+        
+        # Mapeamento de Role
+        role_map = {0: "ADMIN", 1: "NORMAL", 2: "COMPLIANCE"}
+        role = role_map.get(user["usuario"], "NORMAL")
+        
+        user_data = {
             "id": user["id"],
             "email": user["email"],
-            "setor": user["setor"],
+            "role": role
+        }
+
+        # Criamos o TOKEN
+        token = create_token(user_data)
+
+        return json.dumps({
+            "success": True,
+            "token": token,
             "role": role,
-            "can_write": can_write,
-            "front": front
+            "user": user_data
         })
     except Exception as e:
         log_error(
@@ -121,98 +134,29 @@ def login(email: str, password: str):
             "success": False,
             "message": "Erro interno ao realizar login"
         })
-
-def logout():
-    '''
-    Essa função realiza o logout do usuário atualmente logado.
-
-    Retorna:
-    None -- Limpa a variável global que armazena o usuário logado.
-    '''
-    global current_user
-    current_user = None
-
-def current_user_info():
-    '''
-    Essa função retorna as informações do usuário atualmente logado.
-
-    Retorna:
-    Um dicionário com as informações do usuário logado, ou None se nenhum usuário estiver logado.
-    '''
-    if not current_user:
-        return None
-
-    with connection.get_connection() as conn:
-        user = conn.execute(
-            "SELECT * FROM users WHERE email = ?",
-            (current_user,)
-        ).fetchone()
-
-    if not user:
-        return None
-
+    
+def require_auth(token: str, required_role: str = None):
+    """Função mestre para proteger rotas no Streamlit"""
+    data = decode_token(token)
+    
+    if not data:
+        return json.dumps({
+            "success": False,
+            "message": "Sessão expirada ou inválida"
+        })
+    
+    if required_role and data["role"] != required_role:
+        return json.dumps({
+            "success": False,
+            "message": f"Acesso negado: Requer {required_role}"
+        })
+    
     return json.dumps({
-        "id": user["id"],
-        "email": user["email"],
-        "setor": user["setor"],
-        "usuario": user["usuario"]
-    })
-
-def require_login():
-    try:
-        user = current_user_info()
-        if not user:
-            return json.dumps({
-                "success": False,
-                "message": "Usuário não autenticado"
-            })
-
-        return json.dumps({
-            "success": True,
-            "user": user
+        "success": True,
+        "user": data
         })
 
-    except Exception as e:
-        log_error(
-            action="REQUIRE_LOGIN",
-            message="Erro ao validar usuário logado",
-            details=str(e)
-        )
-        return json.dumps({
-            "success": False,
-            "message": "Erro interno de autenticação"
-        })
-
-def require_admin():
-    try:
-        login_result = json.loads(require_login())
-        if not login_result["success"]:
-            return json.dumps(login_result)
-
-        user = json.loads(login_result["user"])
-        if user["usuario"] != 0:
-            return json.dumps({
-                "success": False,
-                "message": "Acesso permitido apenas para ADMIN"
-            })
-
-        return json.dumps({
-            "success": True,
-            "user": user
-        })
-
-    except Exception as e:
-        log_error(
-            action="REQUIRE_ADMIN",
-            message="Erro ao validar permissão de admin",
-            details=str(e)
-        )
-        return json.dumps({
-            "success": False,
-            "message": "Erro interno de autorização"
-        })
-
-def criar_usuario(email: str, password: str, usuario: int, setor: str):
+def criar_usuario(token: str, email: str, password: str, usuario: int, setor: str):
     '''
     Essa função verifica se o email já está cadastrado e cria um novo usuário
     no banco de dados com a senha hasheada.
@@ -225,7 +169,7 @@ def criar_usuario(email: str, password: str, usuario: int, setor: str):
     Retorna:
     None -- Insere o novo usuário no banco de dados.
     '''
-    auth = json.loads(require_admin())
+    auth = json.loads(require_auth(token,"ADMIN"))
     if not auth["success"]:
         return json.dumps(auth)
     
@@ -258,20 +202,21 @@ def criar_usuario(email: str, password: str, usuario: int, setor: str):
         log_error(
             action="criar_usuario",
             message="Erro ao criar usuário",
-            details=str(e))
+            details=str(e),
+            token=token)
         return json.dumps({
             "success": False,
             "message": "Erro interno ao criar usuário"
         })
 
-def listar_usuarios():
+def listar_usuarios(token: str):
     '''
     Essa função retorna uma lista de todos os usuários cadastrados no banco de dados.
 
     Retorna:
     Uma lista de dicionários, cada um contendo as informações de um usuário.
     '''
-    auth = json.loads(require_login())
+    auth = json.loads(require_auth(token,"ADMIN"))
     if not auth["success"]:
         return json.dumps(auth)
     
@@ -289,17 +234,19 @@ def listar_usuarios():
         log_error(
             action="listar_usuarios",
             message="Erro ao listar usuários",
-            details=str(e))
+            details=str(e),
+            token=token)
         return json.dumps({
             "success": False,
             "message": "Erro interno ao buscar usuários"
         })
 
-def atualizar_usuario(target_user_id: int, email: str, password: str, usuario: int, setor: str):
+def atualizar_usuario(token: str, target_user_id: int, email: str, password: str, usuario: int, setor: str):
     '''
     Essa função atualiza as informações de um usuário existente no banco de dados.
 
     Argumentos:
+    token -- O token do usuário que está tentando atualizar o outro usuário.
     target_user_id -- O ID do usuário a ser atualizado.
     email -- O novo email do usuário.
     usuario -- O novo nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).
@@ -307,7 +254,7 @@ def atualizar_usuario(target_user_id: int, email: str, password: str, usuario: i
     Retorna:
     None -- Atualiza as informações do usuário no banco de dados.
     '''
-    auth = json.loads(require_admin())
+    auth = json.loads(require_auth(token,"ADMIN"))
     if not auth["success"]:
         return json.dumps(auth)
     try:
@@ -327,71 +274,54 @@ def atualizar_usuario(target_user_id: int, email: str, password: str, usuario: i
         log_error(
             action="atualizar_usuario",
             message="Erro ao atualizar usuário",
-            details=str(e))
+            details=str(e),
+            token=token)
         return json.dumps({
             "success": False,
             "message": "Erro interno ao atualizar usuário"
         })
 
-def verificar_deletar_usuario(target_user_id: int) -> bool:
-    '''
-    Essa função verifica se um usuário pode ser deletado.
-
-    Argumentos:
-    target_user_id -- O ID do usuário a ser verificado.
-    Retorna:
-    True se o usuário puder ser deletado, False caso contrário.
-    '''
-    try: 
-        with connection.get_connection() as conn:
-            total_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-            if total_users <= 1:
-                return False
-            
-            user_to_exclude = conn.execute(
-                "SELECT usuario FROM users WHERE id = ?",
-                (target_user_id,)
-            ).fetchone()
-
-            if not user_to_exclude:
-                return False
-            
-            is_admin = user_to_exclude["usuario"] == 0
-
-            if is_admin:
-                admin_count = conn.execute(
-                    "SELECT COUNT(*) FROM users WHERE usuario = 0"
-                ).fetchone()[0]
-                if admin_count <= 1:
-                    return False
-        return True
-    except Exception as e:
-        log_error(
-            action="verificar_deletar_usuario",
-            message=f"Erro ao verificar se o usuário {target_user_id} pode ser deletado",
-            details=str(e))
-        return False
-
-def deletar_usuario(target_user_id: int):
+def deletar_usuario(token: str, target_user_id: int):
     '''
     Essa função deleta um usuário existente no banco de dados.
 
     Argumentos:
+    token -- O token do usuário que está tentando deletar o outro usuário.
     target_user_id -- O ID do usuário a ser deletado.
     Retorna:
     None -- Deleta o usuário do banco de dados.
     '''
-    auth = json.loads(require_admin())
+    auth = json.loads(require_auth(token,"ADMIN"))
     if not auth["success"]:
         return json.dumps(auth)
+    
     try: 
-        if not verificar_deletar_usuario(target_user_id):
-            return json.dumps({
-                "success": False,
-                "message": "Não é permitido deletar este usuário"
-            })
-        
         with connection.get_connection() as conn:
+            total_users = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+            if total_users <= 1:
+                return json.dumps({
+                    "success": False,
+                    "message": "Deve existir ao menos um usuário no sistema"
+                })
+            user_role = conn.execute(
+                "SELECT usuario FROM users WHERE id = ?",
+                (target_user_id,)
+            ).fetchone()
+            if not user_role:
+                return json.dumps({
+                    "success": False,
+                    "message": "Usuário não encontrado"
+                })
+            if user_role["usuario"] == 0:
+                admin_count = conn.execute(
+                    "SELECT COUNT(*) FROM users WHERE usuario = 0"
+                ).fetchone()[0]
+                if admin_count <= 1:
+                    return json.dumps({
+                        "success": False,
+                        "message": "Deve existir ao menos um administrador no sistema"
+                    })
+            
             conn.execute("""
                 DELETE FROM users
                 WHERE id = ?
@@ -405,7 +335,8 @@ def deletar_usuario(target_user_id: int):
         log_error(
             action="deletar_usuario",
             message=f"Erro ao deletar usuário {target_user_id}",
-            details=str(e))
+            details=str(e),
+            token=token)
         return json.dumps({
             "success": False,
             "message": "Erro interno ao deletar usuário"
