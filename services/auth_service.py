@@ -158,6 +158,60 @@ def current_user_info():
         "usuario": user["usuario"]
     })
 
+def require_login():
+    try:
+        user = current_user_info()
+        if not user:
+            return json.dumps({
+                "success": False,
+                "message": "Usuário não autenticado"
+            })
+
+        return json.dumps({
+            "success": True,
+            "user": user
+        })
+
+    except Exception as e:
+        log_error(
+            action="REQUIRE_LOGIN",
+            message="Erro ao validar usuário logado",
+            details=str(e)
+        )
+        return json.dumps({
+            "success": False,
+            "message": "Erro interno de autenticação"
+        })
+
+def require_admin():
+    try:
+        login_result = json.loads(require_login())
+        if not login_result["success"]:
+            return json.dumps(login_result)
+
+        user = login_result["user"]
+        if user["usuario"] != 0:
+            return json.dumps({
+                "success": False,
+                "message": "Acesso permitido apenas para ADMIN"
+            })
+
+        return json.dumps({
+            "success": True,
+            "user": user
+        })
+
+    except Exception as e:
+        log_error(
+            action="REQUIRE_ADMIN",
+            message="Erro ao validar permissão de admin",
+            details=str(e)
+        )
+        return json.dumps({
+            "success": False,
+            "message": "Erro interno de autorização"
+        })
+
 def criar_usuario(email: str, password: str, usuario: int, setor: str):
     '''
     Essa função verifica se o email já está cadastrado e cria um novo usuário
@@ -171,6 +225,10 @@ def criar_usuario(email: str, password: str, usuario: int, setor: str):
     Retorna:
     None -- Insere o novo usuário no banco de dados.
     '''
+    auth = json.loads(require_admin())
+    if not auth["success"]:
+        return json.dumps(auth)
+    
     try: 
         with connection.get_connection() as conn:
                 cursor = conn.cursor()
@@ -213,6 +271,10 @@ def listar_usuarios():
     Retorna:
     Uma lista de dicionários, cada um contendo as informações de um usuário.
     '''
+    auth = json.loads(require_login())
+    if not auth["success"]:
+        return json.dumps(auth)
+    
     try:
         with connection.get_connection() as conn:
             users = conn.execute(
@@ -245,6 +307,9 @@ def atualizar_usuario(user_id: int, email: str, usuario: int, setor: str):
     Retorna:
     None -- Atualiza as informações do usuário no banco de dados.
     '''
+    auth = json.loads(require_admin())
+    if not auth["success"]:
+        return json.dumps(auth)
     try:
         with connection.get_connection() as conn:
             cursor = conn.cursor()
@@ -316,6 +381,9 @@ def deletar_usuario(user_id: int):
     Retorna:
     None -- Deleta o usuário do banco de dados.
     '''
+    auth = json.loads(require_admin())
+    if not auth["success"]:
+        return json.dumps(auth)
     try: 
         if not verificar_deletar_usuario(user_id):
             return json.dumps({
