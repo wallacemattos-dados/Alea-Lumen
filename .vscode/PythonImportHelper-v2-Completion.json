@@ -1,0 +1,257 @@
+[
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "html",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "html",
+        "description": "html",
+        "detail": "html",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Tuple",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "init_session_state",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def init_session_state() -> None:\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:\n        st.session_state.csv_context = \"\"\n    if \"csv_meta\" not in st.session_state:",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "apply_theme",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def apply_theme(dark_mode: bool) -> None:\n    if dark_mode:\n        colors = {\n            \"app_bg\": \"#0b0f17\",\n            \"panel_bg\": \"#111827\",\n            \"panel_strong\": \"#0f172a\",\n            \"text\": \"#ffffff\",\n            \"muted\": \"#ffffff\",\n            \"border\": \"#1f2937\",\n            \"accent\": \"#3b82f6\",",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_header",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_header() -> None:\n    meta = st.session_state.csv_meta\n    pill_html = \"\"\n    if meta:\n        pill_html = f'<div class=\"al-pill\">{meta.get(\"rows\", 0)} linhas ativas</div>'\n    st.markdown(\n        f\"\"\"\n        <div class=\"al-header\">\n          <div>\n            <h1>Alea Lumen <span>Chat</span></h1>",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_empty_state",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_empty_state() -> None:\n    st.markdown(\n        \"\"\"\n        <div class=\"al-empty\">\n          <div class=\"al-empty-title\">Bem-vindo ao Alea Lumen</div>\n          <div>Suba um arquivo CSV para comecar a explorar seus dados.</div>\n        </div>\n        \"\"\",\n        unsafe_allow_html=True,\n    )",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_messages",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_messages(is_loading: bool = False) -> None:\n    messages = st.session_state.messages\n    if not messages:\n        render_empty_state()\n        return\n    parts = ['<div class=\"al-chat-body\">']\n    for message in messages:\n        role = message.get(\"role\", \"assistant\")\n        role_class = \"user\" if role == \"user\" else \"assistant\"\n        avatar = \"U\" if role_class == \"user\" else \"A\"",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_info_banner",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_info_banner() -> None:\n    st.markdown(\n        \"\"\"\n        <div class=\"al-banner\">\n          Nenhum CSV carregado. O chat esta operando sem contexto de dados.\n        </div>\n        \"\"\",\n        unsafe_allow_html=True,\n    )\ndef render_footer() -> None:",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_footer",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_footer() -> None:\n    st.markdown(\n        \"\"\"\n        <div class=\"al-footer\">\n          A IA pode cometer erros em calculos e interpretacoes. Verifique os dados.\n        </div>\n        \"\"\",\n        unsafe_allow_html=True,\n    )\ndef load_csv(",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "load_csv",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def load_csv(\n    uploaded_file: st.runtime.uploaded_file_manager.UploadedFile,\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> pd.DataFrame:\n    uploaded_file.seek(0)\n    return pd.read_csv(uploaded_file, sep=sep, encoding=encoding, decimal=decimal)\ndef maybe_update_csv(\n    uploaded_file: Optional[st.runtime.uploaded_file_manager.UploadedFile],",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "maybe_update_csv",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def maybe_update_csv(\n    uploaded_file: Optional[st.runtime.uploaded_file_manager.UploadedFile],\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> None:\n    if uploaded_file is None:\n        return\n    cache_key = f\"{uploaded_file.name}:{uploaded_file.size}:{sep}:{encoding}:{decimal}\"\n    if st.session_state.csv_cache_key == cache_key:",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "build_csv_context",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def build_csv_context(\n    df: Optional[pd.DataFrame],\n    selected_columns: List[str],\n    max_rows: int,\n    mode: str,\n) -> Tuple[str, Dict[str, Any]]:\n    if df is None:\n        return \"\", {}\n    active_columns = selected_columns or list(df.columns)\n    work_df = df[active_columns].copy()",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "clear_chat",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def clear_chat() -> None:\n    st.session_state.messages = []\ndef clear_csv() -> None:\n    st.session_state.csv_df = None\n    st.session_state.csv_cache_key = None\n    st.session_state.csv_context = \"\"\n    st.session_state.csv_meta = {}\ndef call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    try:\n        from services import llm_service",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "clear_csv",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def clear_csv() -> None:\n    st.session_state.csv_df = None\n    st.session_state.csv_cache_key = None\n    st.session_state.csv_context = \"\"\n    st.session_state.csv_meta = {}\ndef call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    try:\n        from services import llm_service\n    except Exception:\n        return None, None",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "call_llm",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    try:\n        from services import llm_service\n    except Exception:\n        return None, None\n    for name in (\"chat\", \"generate\", \"run\"):\n        fn = getattr(llm_service, name, None)\n        if callable(fn):\n            try:\n                return fn(payload), None",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "fallback_response",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def fallback_response(user_message: str, csv_meta: Dict[str, Any]) -> str:\n    if csv_meta:\n        columns = \", \".join(csv_meta.get(\"selected_columns\", []))\n        summary = (\n            f\"CSV com {csv_meta.get('rows', 0)} linhas e \"\n            f\"{len(csv_meta.get('columns', []))} colunas. \"\n            f\"Colunas ativas: {columns}. \"\n            f\"Linhas no contexto: {csv_meta.get('context_rows', 0)}.\"\n        )\n    else:",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "run_chat",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def run_chat(user_message: str) -> str:\n    payload = {\n        \"message\": user_message,\n        \"history\": st.session_state.messages,\n        \"csv_context\": st.session_state.csv_context,\n        \"csv_meta\": st.session_state.csv_meta,\n        \"system_prompt\": st.session_state.system_prompt,\n    }\n    response, error = call_llm(payload)\n    if error is not None:",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_sidebar",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_sidebar() -> None:\n    with st.sidebar:\n        st.header(\"Configuracoes\")\n        st.text_area(\n            \"Instrucao base do assistente\",\n            key=\"system_prompt\",\n            height=120,\n            placeholder=\"Ex: responda em portugues e cite dados do CSV quando possivel.\",\n        )\n        st.subheader(\"Aparencia e sessao\")",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "render_chat",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def render_chat() -> None:\n    render_header()\n    message_container = st.container()\n    banner_container = st.container()\n    input_container = st.container()\n    footer_container = st.container()\n    with input_container:\n        user_message = st.chat_input(\"Pergunte algo sobre seus dados...\")\n    if user_message:\n        st.session_state.messages.append({\"role\": \"user\", \"content\": user_message})",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "def main() -> None:\n    st.set_page_config(page_title=APP_TITLE, layout=\"wide\")\n    init_session_state()\n    apply_theme(st.session_state.dark_mode)\n    render_sidebar()\n    render_chat()\nif __name__ == \"__main__\":\n    main()",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "APP_TITLE",
+        "kind": 5,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "APP_TITLE = \"Alea Lumen - Chat\"\ndef init_session_state() -> None:\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:\n        st.session_state.csv_context = \"\"",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    }
+]
