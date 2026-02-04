@@ -6,7 +6,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from database.vector_store import search_context
 
-load.dotenv()
+load_dotenv()
 
 def get_ai_response(user_query, system_instruction=None):
     '''
@@ -15,8 +15,8 @@ def get_ai_response(user_query, system_instruction=None):
     2. Monta o Prompt com os documentos encontrados
     3. Envia para o Gemini gerar a resposta
     '''
-    api_key = os.getenv(GOOGLE_API_KEY)
-    if not api_key:
+    API_KEY = os.getenv("GOOGLE_API_KEY")
+    if not API_KEY:
         return "Erro: GOOGLE_API_KEY não configurada no arquivo .env"
     try:      
         # 1. Busca o contexto a partir dos 4 trechos mais relevantes      
@@ -33,7 +33,7 @@ def get_ai_response(user_query, system_instruction=None):
         llm = ChatGoogleGenerativeAI(
             model="gemini-1.5-flash",
             temperature=0.2,
-            google_api_key=api_key,
+            google_api_key=API_KEY,
             max_retries=2
         )
 
