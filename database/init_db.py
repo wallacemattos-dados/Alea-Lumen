@@ -7,9 +7,10 @@ with get_connection() as conn:
     cursor.execute('''
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                usuario TEXT NOT NULL,
                 email TEXT UNIQUE NOT NULL,
                 password TEXT NOT NULL,
-                usuario INTEGER DEFAULT 1,
+                nivel INTEGER DEFAULT 1,
                 setor TEXT NOT NULL
             )
         ''')
@@ -33,11 +34,11 @@ with get_connection() as conn:
 with get_connection() as conn:
     cursor = conn.cursor()
     admin_exists = cursor.execute(
-        "SELECT 1 FROM users WHERE usuario = 0"
+        "SELECT 1 FROM users WHERE nivel = 0"
     ).fetchone()
 
     if not admin_exists:
         cursor.execute("""
-            INSERT INTO users (email, password, usuario, setor)
-            VALUES ('Admin', ?, 0, 'Admin')
+            INSERT INTO users (usuario, email, password, nivel, setor)
+            VALUES ('Admin', 'Admin', ?, 0, 'Admin')
         """, (hash_password("Admin"),))
