@@ -1,18 +1,22 @@
-import streamlit as st
-from ui.chat_ui import exibir_chat
+from __future__ import annotations
 
-# Configuração da Página (Título, Ícone, Layout)
-st.set_page_config(
-    page_title="Alea-Lumen AI",
-    page_icon="🦁",
-    layout="wide"
-)
+import sys
+from pathlib import Path
 
-# Roteamento Simples (Para teste manual)
-def main():
-    # Aqui futuramente entra a lógica de Login
-    # Por enquanto, vamos direto para o chat
-    exibir_chat()
+
+def _ensure_project_root_on_path() -> None:
+    root = Path(__file__).resolve().parent
+    root_str = str(root)
+    if root_str not in sys.path:
+        sys.path.insert(0, root_str)
+
+
+def main() -> None:
+    _ensure_project_root_on_path()
+    from ui.chat_ui import main as chat_main
+
+    chat_main()
+
 
 if __name__ == "__main__":
     main()
