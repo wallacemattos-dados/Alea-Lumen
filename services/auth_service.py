@@ -239,7 +239,7 @@ def listar_usuarios(token: str):
             "message": "Erro interno ao buscar usuários"
         })
 
-def atualizar_usuario(token: str, target_user_id: int, usuario: str, email: str, password: str, nivel: int, setor: str):
+def atualizar_usuario(token: str, target_user_id: int, usuario: str | None = None, email: str | None = None, password: str | None = None, nivel: int | None = None, setor: str | None = None):
     '''
     Essa função atualiza as informações de um usuário existente no banco de dados.
 
@@ -266,12 +266,42 @@ def atualizar_usuario(token: str, target_user_id: int, usuario: str, email: str,
                 return json.dumps({
                     "success": False,
                     "message": "Usuário não encontrado"
-                }) 
+                })
+
+            #upadete
+            set_clauses = []
+            values = []
+
+            def add_if_present(col_name: str, value):
+                # regra: None = não atualizar
+                # para strings, "" (vazio) = não atualizar também (evita apagar sem querer)
+                if value is None:
+                    return
+                if isinstance(value, str) and value.strip() == "":
+                    return
+                set_clauses.append(f"{col_name} = ?")
+                values.append(value)
+
+            add_if_present("usuario", usuario)
+            add_if_present("email", email)
+            add_if_present("nivel", nivel)
+            add_if_present("setor", setor)
+
+            if password is not None and password.strip() != "":
+                set_clauses.append("password = ?")
+                values.append(hash_password(password))
+
+            if not set_clauses:
+                return json.dumps({
+                    "success": False,
+                    "message": "Nenhum campo para atualizar"
+                })
+
             cursor.execute("""
                 UPDATE users
-                SET usuario = ?, email = ?, password = ?, nivel = ?, setor = ?
+                SET """ + ", ".join(set_clauses) + """
                 WHERE id = ?
-            """, (usuario, email, hash_password(password), nivel, setor, target_user_id))
+            """, tuple(values + [target_user_id]))
             conn.commit()
         return json.dumps({
             "success": True,
