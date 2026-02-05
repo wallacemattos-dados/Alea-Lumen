@@ -53,6 +53,35 @@ def log_error(action: str, message: str, details: str = None, token: str = None)
         # log nunca pode derrubar o sistema
         pass
 
+def audit_event(action: str, user_id_target: int, details: dict | None = None, token: str | None = None, user_id_admin: int | None = None):
+    """
+    Registra eventos de auditoria (CRUD de users) na tabela audit_users.
+    - user_id_admin: quem executou (admin). Se não for passado, tenta extrair do token.
+    - user_id_target: usuário afetado pela ação.
+    - action: ex: users.create / users.update / users.delete
+    - details: dict (será salvo como JSON)
+    """
+    try:
+        actor_id = user_id_admin
+
+        if actor_id is None and token:
+            data = decode_token(token)
+            if data:
+                actor_id = data.get("id")
+
+        details_str = json.dumps(details, ensure_ascii=False) if details else None
+
+        with connection.get_connection() as conn:
+            conn.execute("""
+                INSERT INTO audit_users (user_id_admin, user_id_target, action, details, created_at)
+                VALUES (?, ?, ?, ?, ?)
+            """, (actor_id, user_id_target, action, details_str, datetime.datetime.now()))
+            conn.commit()
+
+    except Exception:
+        # auditoria nunca pode derrubar o sistema
+        pass
+
 def hash_password(password: str) -> str:
     '''
     Essa função recebe uma senha em texto simples e retorna a senha
@@ -192,6 +221,18 @@ def criar_usuario(token: str, usuario: str, email: str, password: str, nivel: in
                     VALUES (?, ?, ?, ?, ?)
                 """, (usuario, email, hash_password(password), nivel, setor))
                 conn.commit()
+                new_user_id = cursor.lastrowid
+                audit_event(
+                    action="users.create",
+                    user_id_target=new_user_id,
+                    details={
+                        "usuario": usuario,
+                        "email": email,
+                        "nivel": nivel,
+                        "setor": setor
+                    },
+                    token=token
+                )
                 return json.dumps({
                     "success": True,
                     "message": "Usuário criado com sucesso"
@@ -297,12 +338,30 @@ def atualizar_usuario(token: str, target_user_id: int, usuario: str | None = Non
                     "message": "Nenhum campo para atualizar"
                 })
 
+            changed_fields = [c.split(" = ")[0] for c in set_clauses]
+            old_values = conn.execute("SELECT usuario, email, nivel, setor FROM users WHERE id = ?",
+                (target_user_id,)).fetchone()
+            old_data = dict(old_values) if old_values else {}
+
             cursor.execute("""
                 UPDATE users
                 SET """ + ", ".join(set_clauses) + """
                 WHERE id = ?
             """, tuple(values + [target_user_id]))
             conn.commit()
+            new_values = conn.execute("SELECT usuario, email, nivel, setor FROM users WHERE id = ?",
+                (target_user_id,)).fetchone()
+            new_data = dict(new_values) if new_values else {}
+            audit_event(
+                action="users.update",
+                user_id_target=target_user_id,
+                details={
+                    "updated_fields": changed_fields,
+                    "old_data": old_data,
+                    "new_data": new_data
+                },
+                token=token
+            )
         return json.dumps({
             "success": True,
             "message": "Usuário atualizado com sucesso"
@@ -364,6 +423,12 @@ def deletar_usuario(token: str, target_user_id: int):
                 WHERE id = ?
             """, (target_user_id,))
             conn.commit()
+            audit_event(
+                action="users.delete",
+                user_id_target=target_user_id,
+                details=None,
+                token=token
+            )
         return json.dumps({
             "success": True,
             "message": "Usuário deletado com sucesso"
