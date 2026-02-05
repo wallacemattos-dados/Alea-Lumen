@@ -31,7 +31,7 @@ def get_ai_response(user_query, system_instruction=None):
 
         #2. Configuração do modelo (Google Gemini)
         llm = ChatGoogleGenerativeAI(
-            model="gemini-1.5-flash",
+            model="gemini-2.5-flash",
             temperature=0.2,
             google_api_key=API_KEY,
             max_retries=2
