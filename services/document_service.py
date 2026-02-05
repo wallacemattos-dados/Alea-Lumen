@@ -50,8 +50,10 @@ def process_uploaded_file(uploaded_file):
             return {"status": "error", "message": "Falha ao salvar no banco de dados."}
     except Exception as e:
         return {"status": "error", "message": f"Erro interno ao processar arquivo: {str(e)}"}
-    
-    # ====== FUNÇÕES PARA OBTER DADOS DOS USUÁRIOS ======
+      
+
+
+# ====== FUNÇÕES PARA OBTER DADOS DOS USUÁRIOS ======
 
 def get_user_info(user_id):
     """
@@ -343,4 +345,4 @@ def show_context_report():
    
     print("="*60 + "\n")
    
-    return statsimport os
+    return stats os
