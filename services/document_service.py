@@ -345,4 +345,4 @@ def show_context_report():
    
     print("="*60 + "\n")
    
-    return stats
+    return stats os
