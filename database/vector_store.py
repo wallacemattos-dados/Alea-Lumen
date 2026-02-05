@@ -56,9 +56,9 @@ def add_documents_to_db(texts, metadatas=None):
         print(f"Erro ao adicionar documentos: {e}")
         return False
   
-def search_context(query, k=3):
+def search_context(query, k=4):
   '''
-  Busca os 3 trechos mais parecidos com a pergunta do usuário
+  Busca os 4 trechos mais parecidos com a pergunta do usuário
   '''
   try:
         db = get_vectorstore()
