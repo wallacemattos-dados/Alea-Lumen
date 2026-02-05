@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 import shutil
 import chromadb
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 
@@ -13,13 +13,15 @@ GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 def get_vectorstore():
   """
-    Inicializa ou carrega o banco de dados vetorial (ChromaDB).
-    Usa o Gemini para criar os 'embeddings' (representação numérica do texto).
+    Inicializa ou carrega o banco de dados vetorial (ChromaDB). Usando modelo local
+    Não precisa de API Key, não tem limite de cota, funciona offline.
     """
-  if not os.environ.get("GOOGLE_API_KEY"): 
-      os.environ["GOOGLE_API_KEY"] = getpass.getpass("Enter API key for Google Gemini: ")
+  print(f"Carregando modelo de Embeddings Local")
 
-  embedding_function = GoogleGenerativeAIEmbeddings(model="models/embedding-001", google_api_key=(GOOGLE_API_KEY))
+  embedding_function = HuggingFaceEmbeddings(
+        model_name="sentence-transformers/all-MiniLM-L6-v2"
+    )
+
 
   vectorstore = Chroma(
     collection_name="corporate_docs",
@@ -53,12 +55,10 @@ def add_documents_to_db(texts, metadatas=None):
   except Exception as e:
         print(f"Erro ao adicionar documentos: {e}")
         return False
-
-
-
-def search_context(query, k=3):
+  
+def search_context(query, k=4):
   '''
-  Busca os 3 trechos mais parecidos com a pergunta do usuário
+  Busca os 4 trechos mais parecidos com a pergunta do usuário
   '''
   try:
         db = get_vectorstore()
@@ -68,7 +68,7 @@ def search_context(query, k=3):
       print(f"Erro na busca vetorial: {e}")
       return []
   
-def clean_database():
+def clear_database():
     '''
     Utilitário: apaga o banco para resetar dados.
     '''
