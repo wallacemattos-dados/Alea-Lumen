@@ -2,17 +2,17 @@
 streamlit==1.41.1          # Cria o chat e dashboards (Task 7.1, 8.2)
 
 # --- Inteligência Artificial & LLM (Google Gemini) ---
-langchain-google-genai    # Conector oficial do LangChain para Gemini
-google-generativeai     # SDK oficial do Google
+langchain-google-genai==2.0.0
+google-generativeai==0.7.2    # SDK oficial do Google
 
 # --- Banco de Dados Vetorial (RAG/Memória) ---
 chromadb==0.6.0            # Banco de dados local para guardar os arquivos (Task 1.1)
 langchain-chroma
+langchain-huggingface
 
 # --- Processamento de Documentos (RAG) ---
 langchain==0.3.14          # Facilita a leitura e "quebra" dos textos (Task 1.2)
 langchain-community==0.3.14 # Ferramentas extras do LangChain
-langchain-openai==0.2.14   # Conector específico otimizado para OpenAI
 pypdf==5.1.0               # Para ler arquivos PDF (Task 1.2)
 
 # --- Utilitários & Segurança ---
