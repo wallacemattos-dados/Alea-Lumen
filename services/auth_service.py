@@ -1,27 +1,36 @@
+from typing import Any, Optional
 import bcrypt
 import json
 import jwt
 import datetime
 from database import connection
+from config.settings import SECRET_KEY, ALGORITHM, ISSUER, TOKEN_TTL_HOURS
 
-# Em produção, mova isso para o seu config/settings.py (carregando do .env)
-SECRET_KEY = "sua_chave_secreta_super_segura_123"
-ALGORITHM = "HS256"
 
 def create_token(user: dict) -> str:
     """Gera um token JWT válido por 24 horas"""
+    now = datetime.datetime.utcnow()
     payload = {
         "id": user["id"],
+        "usuario": user["usuario"],
         "email": user["email"],
         "role": user["role"],
-        "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=24)
+        "iss": ISSUER,
+        "iat": now,
+        "exp": now + datetime.timedelta(hours=TOKEN_TTL_HOURS)  # Expira em 24 horas
     }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
-def decode_token(token: str):
+def decode_token(token: str) -> Optional[dict[str, Any]]:
     """Valida o token e retorna os dados ou None se inválido/expirado"""
     try:
-        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+            issuer=ISSUER,
+            options={"require": ["exp", "iat", "iss"]}
+        )
     except (jwt.ExpiredSignatureError, jwt.InvalidTokenError):
         return None
 
@@ -31,7 +40,7 @@ def log_error(action: str, message: str, details: str = None, token: str = None)
         if token:
             data = decode_token(token)
             if data:
-                user_id = data["id"]
+                user_id = data.get("id")
 
         with connection.get_connection() as conn:
             conn.execute("""
@@ -71,10 +80,13 @@ def verificar_password(password: str, hashed: str) -> bool:
     Retorna:
     True se a senha corresponder, False caso contrário.
     '''
-    return bcrypt.checkpw(
-        password.encode("utf-8"),
-        hashed.encode("utf-8")
-    )
+    try:
+        return bcrypt.checkpw(
+            password.encode("utf-8"),
+            hashed.encode("utf-8")
+        )
+    except Exception:
+        return False
 
 def login(email: str, password: str):
     '''
@@ -94,31 +106,22 @@ def login(email: str, password: str):
             ).fetchone()
 
         # Não revela se foi email ou senha
-        if not user:
+        if not user or not verificar_password(password, user["password"]):
             return json.dumps({
                 "success": False,
                 "message": "Email ou senha inválidos"
             })
-
-        if not verificar_password(password, user["password"]):
-            return json.dumps({
-                "success": False,
-                "message": "Senha inválida"
-            })
-        
         # Mapeamento de Role
         role_map = {0: "ADMIN", 1: "NORMAL", 2: "COMPLIANCE"}
-        role = role_map.get(user["usuario"], "NORMAL")
-        
+        role = role_map.get(user["nivel"], "NORMAL")
         user_data = {
             "id": user["id"],
+            "usuario": user["usuario"],
             "email": user["email"],
             "role": role
         }
-
         # Criamos o TOKEN
         token = create_token(user_data)
-
         return json.dumps({
             "success": True,
             "token": token,
@@ -136,7 +139,6 @@ def login(email: str, password: str):
         })
     
 def require_auth(token: str, required_role: str = None):
-    """Função mestre para proteger rotas no Streamlit"""
     data = decode_token(token)
     
     if not data:
@@ -156,7 +158,7 @@ def require_auth(token: str, required_role: str = None):
         "user": data
         })
 
-def criar_usuario(token: str, email: str, password: str, usuario: int, setor: str):
+def criar_usuario(token: str, usuario: str, email: str, password: str, nivel: int, setor: str):
     '''
     Essa função verifica se o email já está cadastrado e cria um novo usuário
     no banco de dados com a senha hasheada.
@@ -176,8 +178,6 @@ def criar_usuario(token: str, email: str, password: str, usuario: int, setor: st
     try: 
         with connection.get_connection() as conn:
                 cursor = conn.cursor()
-
-                # 🔍 Verifica se o email já existe
                 cursor.execute(
                     "SELECT 1 FROM users WHERE email = ?",
                     (email,)
@@ -187,12 +187,10 @@ def criar_usuario(token: str, email: str, password: str, usuario: int, setor: st
                         "success": False,
                         "message": "Usuário já está cadastrado"
                     })
-
-                hashed_password = hash_password(password)
                 cursor.execute("""
-                    INSERT INTO users (email, password, usuario, setor)
-                    VALUES (?, ?, ?, ?)
-                """, (email, hashed_password, usuario, setor))
+                    INSERT INTO users (usuario, email, password, nivel, setor)
+                    VALUES (?, ?, ?, ?, ?)
+                """, (usuario, email, hash_password(password), nivel, setor))
                 conn.commit()
                 return json.dumps({
                     "success": True,
@@ -223,7 +221,7 @@ def listar_usuarios(token: str):
     try:
         with connection.get_connection() as conn:
             users = conn.execute(
-                "SELECT id, email, setor, usuario FROM users"
+                "SELECT id, usuario, email, setor, nivel FROM users"
                 ).fetchall()
 
         return json.dumps({
@@ -241,7 +239,7 @@ def listar_usuarios(token: str):
             "message": "Erro interno ao buscar usuários"
         })
 
-def atualizar_usuario(token: str, target_user_id: int, email: str, password: str, usuario: int, setor: str):
+def atualizar_usuario(token: str, target_user_id: int, usuario: str, email: str, password: str, nivel: int, setor: str):
     '''
     Essa função atualiza as informações de um usuário existente no banco de dados.
 
@@ -260,11 +258,20 @@ def atualizar_usuario(token: str, target_user_id: int, email: str, password: str
     try:
         with connection.get_connection() as conn:
             cursor = conn.cursor()
+            cursor.execute(
+                "SELECT 1 FROM users WHERE id = ?",
+                (target_user_id,)
+            )
+            if not cursor.fetchone():
+                return json.dumps({
+                    "success": False,
+                    "message": "Usuário não encontrado"
+                }) 
             cursor.execute("""
                 UPDATE users
-                SET email = ?, password = ?, usuario = ?, setor = ?
+                SET usuario = ?, email = ?, password = ?, nivel = ?, setor = ?
                 WHERE id = ?
-            """, (email, hash_password(password), usuario, setor, target_user_id))
+            """, (usuario, email, hash_password(password), nivel, setor, target_user_id))
             conn.commit()
         return json.dumps({
             "success": True,
@@ -304,7 +311,7 @@ def deletar_usuario(token: str, target_user_id: int):
                     "message": "Deve existir ao menos um usuário no sistema"
                 })
             user_role = conn.execute(
-                "SELECT usuario FROM users WHERE id = ?",
+                "SELECT nivel FROM users WHERE id = ?",
                 (target_user_id,)
             ).fetchone()
             if not user_role:
@@ -312,9 +319,9 @@ def deletar_usuario(token: str, target_user_id: int):
                     "success": False,
                     "message": "Usuário não encontrado"
                 })
-            if user_role["usuario"] == 0:
+            if user_role["nivel"] == 0:
                 admin_count = conn.execute(
-                    "SELECT COUNT(*) FROM users WHERE usuario = 0"
+                    "SELECT COUNT(*) FROM users WHERE nivel = 0"
                 ).fetchone()[0]
                 if admin_count <= 1:
                     return json.dumps({
