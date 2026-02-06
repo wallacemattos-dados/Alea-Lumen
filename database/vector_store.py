@@ -5,13 +5,19 @@ import shutil
 import time
 import gc
 import chromadb
-from langchain_huggingface import HuggingFaceEmbeddings
+from sentence_transformers import SentenceTransformer
+from langchain_core.embeddings import Embeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
+import streamlit as st
+from typing import List
 
 PERSIST_DIRECTORY = "./chroma_db"
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
+class SentenceTransformerEmbeddings(Embeddings):
+    def __init__(self, model_name: str):
+        self.model = SentenceTransformer(model_name)
 
 def get_vectorstore(collection_name="corporate_docs"):
   """
@@ -20,7 +26,7 @@ def get_vectorstore(collection_name="corporate_docs"):
     """
   print(f"Acessando memória: {collection_name}...")
 
-  embedding_function = HuggingFaceEmbeddings(
+  embedding_function = SentenceTransformerEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
 

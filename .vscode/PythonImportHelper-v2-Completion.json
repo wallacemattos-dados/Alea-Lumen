@@ -1,59 +1,230 @@
 [
     {
-        "label": "annotations",
-        "importPath": "__future__",
-        "description": "__future__",
-        "isExtraImport": true,
-        "detail": "__future__",
-        "documentation": {}
-    },
-    {
-        "label": "annotations",
-        "importPath": "__future__",
-        "description": "__future__",
-        "isExtraImport": true,
-        "detail": "__future__",
-        "documentation": {}
-    },
-    {
-        "label": "annotations",
-        "importPath": "__future__",
-        "description": "__future__",
-        "isExtraImport": true,
-        "detail": "__future__",
-        "documentation": {}
-    },
-    {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
-        "isExtraImport": true,
-        "detail": "pathlib",
-        "documentation": {}
-    },
-    {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
-        "isExtraImport": true,
-        "detail": "pathlib",
-        "documentation": {}
-    },
-    {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
-        "isExtraImport": true,
-        "detail": "pathlib",
-        "documentation": {}
-    },
-    {
-        "label": "json",
+        "label": "os",
         "kind": 6,
         "isExtraImport": true,
-        "importPath": "json",
-        "description": "json",
-        "detail": "json",
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "sqlite3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sqlite3",
+        "description": "sqlite3",
+        "detail": "sqlite3",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
+        "label": "argparse",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "argparse",
+        "description": "argparse",
+        "detail": "argparse",
+        "documentation": {}
+    },
+    {
+        "label": "getpass",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "getpass",
+        "description": "getpass",
+        "detail": "getpass",
         "documentation": {}
     },
     {
@@ -63,6 +234,243 @@
         "importPath": "re",
         "description": "re",
         "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "bcrypt",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "bcrypt",
+        "description": "bcrypt",
+        "detail": "bcrypt",
+        "documentation": {}
+    },
+    {
+        "label": "get_connection",
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "isExtraImport": true,
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "get_connection",
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "isExtraImport": true,
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "get_connection",
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "isExtraImport": true,
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "DB_PATH",
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "isExtraImport": true,
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "get_connection",
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "isExtraImport": true,
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "importPath": "database.init_db",
+        "description": "database.init_db",
+        "isExtraImport": true,
+        "detail": "database.init_db",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "importPath": "database.init_db",
+        "description": "database.init_db",
+        "isExtraImport": true,
+        "detail": "database.init_db",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "importPath": "database.init_db",
+        "description": "database.init_db",
+        "isExtraImport": true,
+        "detail": "database.init_db",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "importPath": "database.init_db",
+        "description": "database.init_db",
+        "isExtraImport": true,
+        "detail": "database.init_db",
+        "documentation": {}
+    },
+    {
+        "label": "hash_password",
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "isExtraImport": true,
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "require_auth",
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "isExtraImport": true,
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "login",
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "isExtraImport": true,
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "require_auth",
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "isExtraImport": true,
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "require_auth",
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "isExtraImport": true,
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "shutil",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "shutil",
+        "description": "shutil",
+        "detail": "shutil",
+        "documentation": {}
+    },
+    {
+        "label": "chromadb",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "chromadb",
+        "description": "chromadb",
+        "detail": "chromadb",
+        "documentation": {}
+    },
+    {
+        "label": "SentenceTransformer",
+        "importPath": "sentence_transformers",
+        "description": "sentence_transformers",
+        "isExtraImport": true,
+        "detail": "sentence_transformers",
+        "documentation": {}
+    },
+    {
+        "label": "Embeddings",
+        "importPath": "langchain_core.embeddings",
+        "description": "langchain_core.embeddings",
+        "isExtraImport": true,
+        "detail": "langchain_core.embeddings",
+        "documentation": {}
+    },
+    {
+        "label": "Chroma",
+        "importPath": "langchain_chroma",
+        "description": "langchain_chroma",
+        "isExtraImport": true,
+        "detail": "langchain_chroma",
+        "documentation": {}
+    },
+    {
+        "label": "Chroma",
+        "importPath": "langchain_chroma",
+        "description": "langchain_chroma",
+        "isExtraImport": true,
+        "detail": "langchain_chroma",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "Document",
+        "importPath": "langchain_core.documents",
+        "description": "langchain_core.documents",
+        "isExtraImport": true,
+        "detail": "langchain_core.documents",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
         "documentation": {}
     },
     {
@@ -83,6 +491,38 @@
     },
     {
         "label": "Sequence",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Dict",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "List",
         "importPath": "typing",
         "description": "typing",
         "isExtraImport": true,
@@ -130,12 +570,352 @@
         "documentation": {}
     },
     {
+        "label": "Iterator",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "ensure_authenticated",
+        "importPath": "Pages.auth_guard",
+        "description": "Pages.auth_guard",
+        "isExtraImport": true,
+        "detail": "Pages.auth_guard",
+        "documentation": {}
+    },
+    {
+        "label": "ensure_authenticated",
+        "importPath": "Pages.auth_guard",
+        "description": "Pages.auth_guard",
+        "isExtraImport": true,
+        "detail": "Pages.auth_guard",
+        "documentation": {}
+    },
+    {
+        "label": "ensure_authenticated",
+        "importPath": "Pages.auth_guard",
+        "description": "Pages.auth_guard",
+        "isExtraImport": true,
+        "detail": "Pages.auth_guard",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "importPath": "ui.admin_ui",
+        "description": "ui.admin_ui",
+        "isExtraImport": true,
+        "detail": "ui.admin_ui",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_ROUTE",
+        "importPath": "Pages.routes",
+        "description": "Pages.routes",
+        "isExtraImport": true,
+        "detail": "Pages.routes",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_ROUTE",
+        "importPath": "Pages.routes",
+        "description": "Pages.routes",
+        "isExtraImport": true,
+        "detail": "Pages.routes",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_ROUTE",
+        "importPath": "Pages.routes",
+        "description": "Pages.routes",
+        "isExtraImport": true,
+        "detail": "Pages.routes",
+        "documentation": {}
+    },
+    {
+        "label": "ROUTES",
+        "importPath": "Pages.routes",
+        "description": "Pages.routes",
+        "isExtraImport": true,
+        "detail": "Pages.routes",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "time_block",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "time_block",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "time_block",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "time_block",
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "isExtraImport": true,
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "safe_rerun",
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "isExtraImport": true,
+        "detail": "utils.rerun",
+        "documentation": {}
+    },
+    {
+        "label": "safe_rerun",
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "isExtraImport": true,
+        "detail": "utils.rerun",
+        "documentation": {}
+    },
+    {
+        "label": "reset_rerun_guard",
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "isExtraImport": true,
+        "detail": "utils.rerun",
+        "documentation": {}
+    },
+    {
+        "label": "safe_rerun",
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "isExtraImport": true,
+        "detail": "utils.rerun",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "isExtraImport": true,
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
         "label": "pandas",
         "kind": 6,
         "isExtraImport": true,
         "importPath": "pandas",
         "description": "pandas",
         "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "jwt",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "jwt",
+        "description": "jwt",
+        "detail": "jwt",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "datetime",
+        "description": "datetime",
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "connection",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "connection",
+        "importPath": "database",
+        "description": "database",
+        "isExtraImport": true,
+        "detail": "database",
+        "documentation": {}
+    },
+    {
+        "label": "SECRET_KEY",
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "isExtraImport": true,
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ALGORITHM",
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "isExtraImport": true,
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ISSUER",
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "isExtraImport": true,
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TOKEN_TTL_HOURS",
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "isExtraImport": true,
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "defaultdict",
+        "importPath": "collections",
+        "description": "collections",
+        "isExtraImport": true,
+        "detail": "collections",
+        "documentation": {}
+    },
+    {
+        "label": "defaultdict",
+        "importPath": "collections",
+        "description": "collections",
+        "isExtraImport": true,
+        "detail": "collections",
+        "documentation": {}
+    },
+    {
+        "label": "PdfReader",
+        "importPath": "pypdf",
+        "description": "pypdf",
+        "isExtraImport": true,
+        "detail": "pypdf",
+        "documentation": {}
+    },
+    {
+        "label": "RecursiveCharacterTextSplitter",
+        "importPath": "langchain_text_splitters",
+        "description": "langchain_text_splitters",
+        "isExtraImport": true,
+        "detail": "langchain_text_splitters",
+        "documentation": {}
+    },
+    {
+        "label": "add_documents_to_db",
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "isExtraImport": true,
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "search_context",
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "isExtraImport": true,
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "ChatGoogleGenerativeAI",
+        "importPath": "langchain_google_genai",
+        "description": "langchain_google_genai",
+        "isExtraImport": true,
+        "detail": "langchain_google_genai",
+        "documentation": {}
+    },
+    {
+        "label": "GoogleGenerativeAIEmbeddings",
+        "importPath": "langchain_google_genai",
+        "description": "langchain_google_genai",
+        "isExtraImport": true,
+        "detail": "langchain_google_genai",
+        "documentation": {}
+    },
+    {
+        "label": "ChatPromptTemplate",
+        "importPath": "langchain_core.prompts",
+        "description": "langchain_core.prompts",
+        "isExtraImport": true,
+        "detail": "langchain_core.prompts",
+        "documentation": {}
+    },
+    {
+        "label": "StrOutputParser",
+        "importPath": "langchain_core.output_parsers",
+        "description": "langchain_core.output_parsers",
+        "isExtraImport": true,
+        "detail": "langchain_core.output_parsers",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
         "documentation": {}
     },
     {
@@ -148,12 +928,99 @@
         "documentation": {}
     },
     {
-        "label": "streamlit",
-        "kind": 6,
+        "label": "csv_loaded_card_html",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
         "isExtraImport": true,
-        "importPath": "streamlit",
-        "description": "streamlit",
-        "detail": "streamlit",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "empty_state_html",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "isExtraImport": true,
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "footer_html",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "isExtraImport": true,
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "header_html",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "isExtraImport": true,
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "info_banner_html",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "isExtraImport": true,
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "messages_html",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "isExtraImport": true,
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "build_theme_css",
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "isExtraImport": true,
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "apply_theme",
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "isExtraImport": true,
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "init_theme_state",
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "isExtraImport": true,
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "apply_theme",
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "isExtraImport": true,
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "init_theme_state",
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "isExtraImport": true,
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "render_theme_toggle",
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "isExtraImport": true,
+        "detail": "ui.theme",
         "documentation": {}
     },
     {
@@ -173,12 +1040,496 @@
         "documentation": {}
     },
     {
-        "label": "sys",
+        "label": "contextmanager",
+        "importPath": "contextlib",
+        "description": "contextlib",
+        "isExtraImport": true,
+        "detail": "contextlib",
+        "documentation": {}
+    },
+    {
+        "label": "importlib",
         "kind": 6,
         "isExtraImport": true,
-        "importPath": "sys",
-        "description": "sys",
-        "detail": "sys",
+        "importPath": "importlib",
+        "description": "importlib",
+        "detail": "importlib",
+        "documentation": {}
+    },
+    {
+        "label": "inspect",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "inspect",
+        "description": "inspect",
+        "detail": "inspect",
+        "documentation": {}
+    },
+    {
+        "label": "canvas",
+        "importPath": "reportlab.pdfgen",
+        "description": "reportlab.pdfgen",
+        "isExtraImport": true,
+        "detail": "reportlab.pdfgen",
+        "documentation": {}
+    },
+    {
+        "label": "SECRET_KEY",
+        "kind": 5,
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "peekOfCode": "SECRET_KEY = os.getenv(\"JWT_SECRET_KEY\")\nALGORITHM = os.getenv(\"JWT_ALGORITHM\", \"HS256\")\nISSUER = os.getenv(\"JWT_ISSUER\", \"alea-lumen-auth\")\nTOKEN_TTL_HOURS = int(os.getenv(\"JWT_TOKEN_TTL_HOURS\", \"8\"))\nif not SECRET_KEY:\n    raise RuntimeError(\"JWT_SECRET_KEY não definida no .env\")",
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ALGORITHM",
+        "kind": 5,
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "peekOfCode": "ALGORITHM = os.getenv(\"JWT_ALGORITHM\", \"HS256\")\nISSUER = os.getenv(\"JWT_ISSUER\", \"alea-lumen-auth\")\nTOKEN_TTL_HOURS = int(os.getenv(\"JWT_TOKEN_TTL_HOURS\", \"8\"))\nif not SECRET_KEY:\n    raise RuntimeError(\"JWT_SECRET_KEY não definida no .env\")",
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ISSUER",
+        "kind": 5,
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "peekOfCode": "ISSUER = os.getenv(\"JWT_ISSUER\", \"alea-lumen-auth\")\nTOKEN_TTL_HOURS = int(os.getenv(\"JWT_TOKEN_TTL_HOURS\", \"8\"))\nif not SECRET_KEY:\n    raise RuntimeError(\"JWT_SECRET_KEY não definida no .env\")",
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TOKEN_TTL_HOURS",
+        "kind": 5,
+        "importPath": "config.settings",
+        "description": "config.settings",
+        "peekOfCode": "TOKEN_TTL_HOURS = int(os.getenv(\"JWT_TOKEN_TTL_HOURS\", \"8\"))\nif not SECRET_KEY:\n    raise RuntimeError(\"JWT_SECRET_KEY não definida no .env\")",
+        "detail": "config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "get_connection",
+        "kind": 2,
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "peekOfCode": "def get_connection():\n    \"\"\"\n    Cria e retorna uma conexão com o banco de dados SQLite\n    localizado na mesma pasta deste arquivo.\n    \"\"\"\n    try: \n        conn = sqlite3.connect(DB_PATH)\n        conn.row_factory = sqlite3.Row\n        return conn\n    except sqlite3.Error as e:",
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "peekOfCode": "BASE_DIR = Path(__file__).resolve().parent\n# nome do banco de dados\nDB_PATH = BASE_DIR / \"db_users.db\"\ndef get_connection():\n    \"\"\"\n    Cria e retorna uma conexão com o banco de dados SQLite\n    localizado na mesma pasta deste arquivo.\n    \"\"\"\n    try: \n        conn = sqlite3.connect(DB_PATH)",
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "DB_PATH",
+        "kind": 5,
+        "importPath": "database.connection",
+        "description": "database.connection",
+        "peekOfCode": "DB_PATH = BASE_DIR / \"db_users.db\"\ndef get_connection():\n    \"\"\"\n    Cria e retorna uma conexão com o banco de dados SQLite\n    localizado na mesma pasta deste arquivo.\n    \"\"\"\n    try: \n        conn = sqlite3.connect(DB_PATH)\n        conn.row_factory = sqlite3.Row\n        return conn",
+        "detail": "database.connection",
+        "documentation": {}
+    },
+    {
+        "label": "hash_password",
+        "kind": 2,
+        "importPath": "database.create_user",
+        "description": "database.create_user",
+        "peekOfCode": "def hash_password(password: str) -> str:\n    hashed = bcrypt.hashpw(password.encode(\"utf-8\"), bcrypt.gensalt())\n    return hashed.decode(\"utf-8\")\ndef parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(description=\"Create a new user in the database.\")\n    parser.add_argument(\"--usuario\", required=True, help=\"Nome do usuario.\")\n    parser.add_argument(\"--email\", required=True, help=\"Email do usuario.\")\n    parser.add_argument(\"--password\", help=\"Senha do usuario (se omitida, sera solicitada).\")\n    parser.add_argument(\n        \"--nivel\",",
+        "detail": "database.create_user",
+        "documentation": {}
+    },
+    {
+        "label": "parse_args",
+        "kind": 2,
+        "importPath": "database.create_user",
+        "description": "database.create_user",
+        "peekOfCode": "def parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(description=\"Create a new user in the database.\")\n    parser.add_argument(\"--usuario\", required=True, help=\"Nome do usuario.\")\n    parser.add_argument(\"--email\", required=True, help=\"Email do usuario.\")\n    parser.add_argument(\"--password\", help=\"Senha do usuario (se omitida, sera solicitada).\")\n    parser.add_argument(\n        \"--nivel\",\n        type=int,\n        default=1,\n        help=\"Nivel do usuario (0=ADMIN, 1=NORMAL, 2=COMPLIANCE).\",",
+        "detail": "database.create_user",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "database.create_user",
+        "description": "database.create_user",
+        "peekOfCode": "def main() -> int:\n    args = parse_args()\n    if not EMAIL_RE.match(args.email):\n        print(\"Erro: email invalido.\")\n        return 1\n    if args.nivel not in (0, 1, 2):\n        print(\"Erro: nivel deve ser 0, 1 ou 2.\")\n        return 1\n    password = args.password or getpass.getpass(\"Senha: \")\n    if not password:",
+        "detail": "database.create_user",
+        "documentation": {}
+    },
+    {
+        "label": "EMAIL_RE",
+        "kind": 5,
+        "importPath": "database.create_user",
+        "description": "database.create_user",
+        "peekOfCode": "EMAIL_RE = re.compile(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\")\ndef hash_password(password: str) -> str:\n    hashed = bcrypt.hashpw(password.encode(\"utf-8\"), bcrypt.gensalt())\n    return hashed.decode(\"utf-8\")\ndef parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(description=\"Create a new user in the database.\")\n    parser.add_argument(\"--usuario\", required=True, help=\"Nome do usuario.\")\n    parser.add_argument(\"--email\", required=True, help=\"Email do usuario.\")\n    parser.add_argument(\"--password\", help=\"Senha do usuario (se omitida, sera solicitada).\")\n    parser.add_argument(",
+        "detail": "database.create_user",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "kind": 2,
+        "importPath": "database.init_db",
+        "description": "database.init_db",
+        "peekOfCode": "def init_db() -> None:\n    \"\"\"Initialize the SQLite schema and default admin user.\"\"\"\n    with get_connection() as conn:\n        cursor = conn.cursor()\n        cursor.execute(\n            \"\"\"\n            CREATE TABLE IF NOT EXISTS users (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                usuario TEXT NOT NULL,\n                email TEXT UNIQUE NOT NULL,",
+        "detail": "database.init_db",
+        "documentation": {}
+    },
+    {
+        "label": "SentenceTransformerEmbeddings",
+        "kind": 6,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "class SentenceTransformerEmbeddings(Embeddings):\n    def __init__(self, model_name: str):\n        self.model = SentenceTransformer(model_name)\n    def embed_documents(self, texts: List[str]) -> List[List[float]]:\n        return self.model.encode(texts).tolist()\n    def embed_query(self, text: str) -> List[float]:\n        return self.model.encode(text).tolist()\n@st.cache_resource\ndef get_vectorstore():\n  \"\"\"",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "get_vectorstore",
+        "kind": 2,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "def get_vectorstore():\n  \"\"\"\n    Inicializa ou carrega o banco de dados vetorial (ChromaDB). Usando modelo local\n    Não precisa de API Key, não tem limite de cota, funciona offline.\n    \"\"\"\n  print(f\"Carregando modelo de Embeddings Local\")\n  embedding_function = SentenceTransformerEmbeddings(\n        model_name=\"sentence-transformers/all-MiniLM-L6-v2\"\n    )\n  vectorstore = Chroma(",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "add_documents_to_db",
+        "kind": 2,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "def add_documents_to_db(texts, metadatas=None):\n  '''\n    Recebe uma lista de textos e salva no banco.\n  '''\n  try:\n        db = get_vectorstore()\n        # Se não houver metadados, cria lista vazia para evitar erro\n        if metadatas is None:\n            metadatas = [{} for _ in texts]\n        # Cria objetos Document do LangChain",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "search_context",
+        "kind": 2,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "def search_context(query, k=4):\n  '''\n  Busca os 4 trechos mais parecidos com a pergunta do usuário\n  '''\n  try:\n        db = get_vectorstore()\n        results = db.similarity_search(query, k=k)\n        return results\n  except Exception as e:\n      print(f\"Erro na busca vetorial: {e}\")",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "clear_database",
+        "kind": 2,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "def clear_database():\n    '''\n    Utilitário: apaga o banco para resetar dados.\n    '''\n    if os.path.exists(PERSIST_DIRECTORY):\n        shutil.rmtree(PERSIST_DIRECTORY)\n        print(\"Banco de dados limpo\")",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "PERSIST_DIRECTORY",
+        "kind": 5,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "PERSIST_DIRECTORY = \"./chroma_db\"\nGOOGLE_API_KEY = os.getenv(\"GOOGLE_API_KEY\")\nclass SentenceTransformerEmbeddings(Embeddings):\n    def __init__(self, model_name: str):\n        self.model = SentenceTransformer(model_name)\n    def embed_documents(self, texts: List[str]) -> List[List[float]]:\n        return self.model.encode(texts).tolist()\n    def embed_query(self, text: str) -> List[float]:\n        return self.model.encode(text).tolist()\n@st.cache_resource",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "GOOGLE_API_KEY",
+        "kind": 5,
+        "importPath": "database.vector_store",
+        "description": "database.vector_store",
+        "peekOfCode": "GOOGLE_API_KEY = os.getenv(\"GOOGLE_API_KEY\")\nclass SentenceTransformerEmbeddings(Embeddings):\n    def __init__(self, model_name: str):\n        self.model = SentenceTransformer(model_name)\n    def embed_documents(self, texts: List[str]) -> List[List[float]]:\n        return self.model.encode(texts).tolist()\n    def embed_query(self, text: str) -> List[float]:\n        return self.model.encode(text).tolist()\n@st.cache_resource\ndef get_vectorstore():",
+        "detail": "database.vector_store",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "Pages.admin",
+        "description": "Pages.admin",
+        "peekOfCode": "def main() -> None:\n    if not ensure_authenticated(\"admin\"):\n        return\n    admin_main(set_page_config=False)\nif __name__ == \"__main__\":\n    main()",
+        "detail": "Pages.admin",
+        "documentation": {}
+    },
+    {
+        "label": "ensure_authenticated",
+        "kind": 2,
+        "importPath": "Pages.auth_guard",
+        "description": "Pages.auth_guard",
+        "peekOfCode": "def ensure_authenticated(current_page: str) -> bool:\n    \"\"\"Return True when authenticated; otherwise redirect to login and stop.\"\"\"\n    if _is_authenticated():\n        return True\n    log(f\"auth_guard: redirect to login (from {current_page})\")\n    _set_query_param(\"next\", current_page or DEFAULT_ROUTE)\n    _set_query_param(\"page\", \"login\")\n    safe_rerun()\n    st.stop()",
+        "detail": "Pages.auth_guard",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "Pages.index",
+        "description": "Pages.index",
+        "peekOfCode": "def main() -> None:\n    if not ensure_authenticated(\"index\"):\n        return\n    chat_main(set_page_config=False)\nif __name__ == \"__main__\":\n    main()",
+        "detail": "Pages.index",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "Pages.login",
+        "description": "Pages.login",
+        "peekOfCode": "def main() -> None:\n    _hide_sidebar()\n    with time_block(\"login: init_db\"):\n        init_db()\n    st.title(\"Login\")\n    if _is_authenticated():\n        log(\"login: user already authenticated\")\n        st.success(\"Voce ja esta logado.\")\n        next_page = _get_query_param(\"next\") or DEFAULT_ROUTE\n        col_primary, col_secondary = st.columns([1, 1])",
+        "detail": "Pages.login",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "Pages.menu",
+        "description": "Pages.menu",
+        "peekOfCode": "def main() -> None:\n    if not ensure_authenticated(\"menu\"):\n        return\n    try:\n        from ui.menu_ui import main as menu_main\n    except Exception:\n        st.title(\"Menu\")\n        st.info(\"Tela de menu ainda nao implementada.\")\n        return\n    menu_main(set_page_config=False)",
+        "detail": "Pages.menu",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_ROUTE",
+        "kind": 5,
+        "importPath": "Pages.routes",
+        "description": "Pages.routes",
+        "peekOfCode": "DEFAULT_ROUTE = \"index\"",
+        "detail": "Pages.routes",
+        "documentation": {}
+    },
+    {
+        "label": "gerar_tabela_ranking_custos",
+        "kind": 2,
+        "importPath": "services.audit_service",
+        "description": "services.audit_service",
+        "peekOfCode": "def gerar_tabela_ranking_custos(dados_uso):\n    \"\"\"\n    Gera uma tabela consolidada de custos por setor, \n    ordenada do maior para o menor gasto.\n    \"\"\"\n    # --- PARTE PARA SUBSTITUIR OS PREÇOS (MANUALMENTE) ---\n    # Altere o valor abaixo conforme o custo real da sua API\n    #-----------------------------------------------------------------------------------------------------------------\n    # Localizar o preço atual com o Irlan dentro do código e substituir aqui \n    PRECO_POR_1K_TOKENS = 52.00  # Exemplo: R$ 52,00 por 1000 tokens",
+        "detail": "services.audit_service",
+        "documentation": {}
+    },
+    {
+        "label": "create_token",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def create_token(user: dict) -> str:\n    \"\"\"Gera um token JWT válido por 24 horas\"\"\"\n    now = datetime.datetime.utcnow()\n    payload = {\n        \"id\": user[\"id\"],\n        \"usuario\": user[\"usuario\"],\n        \"email\": user[\"email\"],\n        \"role\": user[\"role\"],\n        \"iss\": ISSUER,\n        \"iat\": now,",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "decode_token",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def decode_token(token: str) -> Optional[dict[str, Any]]:\n    \"\"\"Valida o token e retorna os dados ou None se inválido/expirado\"\"\"\n    try:\n        return jwt.decode(\n            token,\n            SECRET_KEY,\n            algorithms=[ALGORITHM],\n            issuer=ISSUER,\n            options={\"require\": [\"exp\", \"iat\", \"iss\"]}\n        )",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "log_error",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def log_error(action: str, message: str, details: str = None, token: str = None):\n    try:\n        user_id = None\n        if token:\n            data = decode_token(token)\n            if data:\n                user_id = data.get(\"id\")\n        with connection.get_connection() as conn:\n            conn.execute(\"\"\"\n                INSERT INTO logs (user_id, action, message, details, created_at)",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "audit_event",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def audit_event(action: str, user_id_target: int, details: dict | None = None, token: str | None = None, user_id_admin: int | None = None):\n    \"\"\"\n    Registra eventos de auditoria (CRUD de users) na tabela users.\n    - user_id_admin: quem executou (admin). Se não for passado, tenta extrair do token.\n    - user_id_target: usuário afetado pela ação.\n    - action: ex: users.create / users.update / users.delete\n    - details: dict (será salvo como JSON)\n    \"\"\"\n    try:\n        actor_id = user_id_admin",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "hash_password",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def hash_password(password: str) -> str:\n    '''\n    Essa função recebe uma senha em texto simples e retorna a senha\n    hasheada usando o algoritmo bcrypt.\n    Argumentos:\n    password -- A senha em texto simples a ser hasheada.\n    Retorna:\n    A senha hasheada como uma string.\n    '''\n    hashed = bcrypt.hashpw(",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "verificar_password",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def verificar_password(password: str, hashed: str) -> bool:\n    '''\n    Essa função verifica se a senha em texto simples corresponde à\n    senha hasheada.\n    Argumentos:\n    password -- A senha em texto simples a ser verificada.\n    hashed -- A senha hasheada para comparação.\n    Retorna:\n    True se a senha corresponder, False caso contrário.\n    '''",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "login",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def login(email: str, password: str):\n    '''\n    Essa função verifica as credenciais do usuário para login.\n    Argumentos:\n    email -- O email do usuário.\n    password -- A senha em texto simples do usuário.\n    Retorna:\n    Um dicionário com os dados do usuário se as credenciais forem válidas, None caso contrário.\n    '''\n    try: ",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "require_auth",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def require_auth(token: str, required_role: str = None):\n    data = decode_token(token)\n    if not data:\n        return json.dumps({\n            \"success\": False,\n            \"message\": \"Sessão expirada ou inválida\"\n        })\n    if required_role and data[\"role\"] != required_role:\n        return json.dumps({\n            \"success\": False,",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "criar_usuario",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def criar_usuario(token: str, usuario: str, email: str, password: str, nivel: int, setor: str):\n    '''\n    Essa função verifica se o email já está cadastrado e cria um novo usuário\n    no banco de dados com a senha hasheada.\n    Argumentos:\n    email -- O email do usuário.\n    password -- A senha em texto simples do usuário.\n    usuario -- O nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).\n    setor -- O setor do usuário.\n    Retorna:",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "listar_usuarios",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def listar_usuarios(token: str):\n    '''\n    Essa função retorna uma lista de todos os usuários cadastrados no banco de dados.\n    Retorna:\n    Uma lista de dicionários, cada um contendo as informações de um usuário.\n    '''\n    auth = json.loads(require_auth(token,\"ADMIN\"))\n    if not auth[\"success\"]:\n        return json.dumps(auth)\n    try:",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "atualizar_usuario",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def atualizar_usuario(token: str, target_user_id: int, usuario: str | None = None, email: str | None = None, password: str | None = None, nivel: int | None = None, setor: str | None = None):\n    '''\n    Essa função atualiza as informações de um usuário existente no banco de dados.\n    Argumentos:\n    token -- O token do usuário que está tentando atualizar o outro usuário.\n    target_user_id -- O ID do usuário a ser atualizado.\n    email -- O novo email do usuário.\n    usuario -- O novo nível do usuário (0 para admin, 1 para usuário normal e 2 para compliance).\n    setor -- O novo setor do usuário.\n    Retorna:",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "deletar_usuario",
+        "kind": 2,
+        "importPath": "services.auth_service",
+        "description": "services.auth_service",
+        "peekOfCode": "def deletar_usuario(token: str, target_user_id: int):\n    '''\n    Essa função deleta um usuário existente no banco de dados.\n    Argumentos:\n    token -- O token do usuário que está tentando deletar o outro usuário.\n    target_user_id -- O ID do usuário a ser deletado.\n    Retorna:\n    None -- Deleta o usuário do banco de dados.\n    '''\n    auth = json.loads(require_auth(token,\"ADMIN\"))",
+        "detail": "services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "ContextAnalytics",
+        "kind": 6,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "class ContextAnalytics:\n    \"\"\"\n    Sistema de análise de contextos sem divulgar dados dos usuários.\n    Contabiliza quantas vezes cada contexto foi acessado.\n    \"\"\"\n    def __init__(self, storage_file=\"context_analytics.json\"):\n        \"\"\"\n        Inicializa o sistema de analytics.\n        Args:\n            storage_file: Arquivo onde os dados de contabilização serão armazenados",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "get_user_info",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def get_user_info(user_id):\n    \"\"\"\n    Retorna informações do usuário pelo ID.\n    Args:\n        user_id: ID do usuário\n    Returns:\n        dict com 'id', 'nome', 'email' e 'setor', ou None se não encontrado\n    \"\"\"\n    conn = get_connection()\n    if not conn:",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "get_all_users",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def get_all_users():\n    \"\"\"\n    Retorna todos os usuários do banco de dados.\n    Returns:\n        Lista de dicts com 'id', 'nome' (email) e 'setor'\n    \"\"\"\n    conn = get_connection()\n    if not conn:\n        return []\n    cursor = conn.cursor()",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "get_users_name_sector_email",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def get_users_name_sector_email():\n    \"\"\"\n    Retorna apenas nome, setor e email dos usuarios.\n    Returns:\n        Lista de dicts com 'nome', 'setor' e 'email'\n    \"\"\"\n    conn = get_connection()\n    if not conn:\n        return []\n    cursor = conn.cursor()",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "get_users_by_sector_ranking",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def get_users_by_sector_ranking():\n    \"\"\"\n    Retorna ranking dos setores com mais usuários.\n    Returns:\n        Lista de dicts com 'setor', 'total_usuarios' e 'ranking'\n    \"\"\"\n    users = get_users_name_sector_email()\n    if not users:\n        return []\n    sector_counts = {}",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "show_sector_users_table",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def show_sector_users_table():\n    \"\"\"\n    Exibe tabela formatada dos setores com mais usuários.\n    \"\"\"\n    ranking = get_users_by_sector_ranking()\n    print(\"\\n\" + \"=\" * 70)\n    print(\"RANKING DE USUÁRIOS POR SETOR\")\n    print(\"=\" * 70)\n    print(f\"{'RANKING':<10} {'SETOR':<30} {'TOTAL DE USUÁRIOS':<20}\")\n    print(\"-\" * 70)",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "show_total_users_table",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def show_total_users_table():\n    \"\"\"\n    Exibe tabela com o total de usuarios.\n    \"\"\"\n    users = get_users_name_sector_email()\n    total_users = len(users)\n    print(\"=\" * 40)\n    print(\"TOTAL DE USUARIOS\")\n    print(\"=\" * 40)\n    print(f\"{'TOTAL':<10} {'USUARIOS':<20}\")",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "log_interaction",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def log_interaction(user_id=None, context=None, response=None, attachments=None):\n    \"\"\"\n    Registra os dados de interação para fins de observabilidade.\n    \"\"\"\n    log_entry = {\n        \"timestamp\": datetime.datetime.now().isoformat(),\n        \"user_id\": user_id, #Usuário que está usando\n        \"context_summary\": context[:100] if context else \"\", # Contexto do usuário\n        \"full_context\": context,           # Para investigação\n        \"attachments\": attachments or [],",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "track_context",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def track_context(context, user_id=None, response=None, attachments=None):\n    \"\"\"\n    Função de conveniência para registrar acesso a um contexto.\n    Exemplo de uso:\n        from doc import track_context\n        track_context(\"contexto A\", user_id=\"user123\")\n    \"\"\"\n    return analytics.record_context_access(context, user_id, response, attachments)\ndef show_context_report():\n    \"\"\"Exibe um relatório formatado dos contextos mais acessados.\"\"\"",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "show_context_report",
+        "kind": 2,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "def show_context_report():\n    \"\"\"Exibe um relatório formatado dos contextos mais acessados.\"\"\"\n    stats = analytics.get_context_statistics()\n    print(\"\\n\" + \"=\"*60)\n    print(\"RELATÓRIO DE ACESSOS A CONTEXTOS\")\n    print(\"=\"*60)\n    print(f\"Total de contextos únicos: {stats['total_unique_contexts']}\")\n    print(f\"Total de acessos: {stats['total_accesses']}\")\n    print(\"-\"*60)\n    for item in stats['contexts']:",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "PROJECT_ROOT",
+        "kind": 5,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "PROJECT_ROOT = Path(__file__).resolve().parents[1]\nif str(PROJECT_ROOT) not in sys.path:\n    sys.path.insert(0, str(PROJECT_ROOT))\nfrom database.connection import get_connection\n# ====== FUNÇÕES PARA OBTER DADOS DOS USUÁRIOS ======\ndef get_user_info(user_id):\n    \"\"\"\n    Retorna informações do usuário pelo ID.\n    Args:\n        user_id: ID do usuário",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "analytics",
+        "kind": 5,
+        "importPath": "services.contadores",
+        "description": "services.contadores",
+        "peekOfCode": "analytics = ContextAnalytics()\ndef track_context(context, user_id=None, response=None, attachments=None):\n    \"\"\"\n    Função de conveniência para registrar acesso a um contexto.\n    Exemplo de uso:\n        from doc import track_context\n        track_context(\"contexto A\", user_id=\"user123\")\n    \"\"\"\n    return analytics.record_context_access(context, user_id, response, attachments)\ndef show_context_report():",
+        "detail": "services.contadores",
+        "documentation": {}
+    },
+    {
+        "label": "process_uploaded_file",
+        "kind": 2,
+        "importPath": "services.document_service",
+        "description": "services.document_service",
+        "peekOfCode": "def process_uploaded_file(uploaded_file):\n    '''\n    Lê um arquivo em PDF (Upload do Streamlit), extrai o texto e salva no banco.\n    '''\n    try:\n        #1. Extração de Texto do PDF\n        pdf_reader = PdfReader(uploaded_file)\n        text = \"\"\n        for page in pdf_reader.pages:\n            page_text = page.extract_text()",
+        "detail": "services.document_service",
         "documentation": {}
     },
     {
@@ -263,20 +1614,128 @@
         "documentation": {}
     },
     {
+        "label": "get_ai_response",
+        "kind": 2,
+        "importPath": "services.llm_service",
+        "description": "services.llm_service",
+        "peekOfCode": "def get_ai_response(user_query, system_instruction=None):\n    '''\n    Orquestra o fluxo de RAG:\n    1. Busca Contexto no banco vetorial\n    2. Monta o Prompt com os documentos encontrados\n    3. Envia para o Gemini gerar a resposta\n    '''\n    API_KEY = os.getenv(\"GOOGLE_API_KEY\")\n    if not API_KEY:\n        return \"Erro: GOOGLE_API_KEY não configurada no arquivo .env\"",
+        "detail": "services.llm_service",
+        "documentation": {}
+    },
+    {
+        "label": "log_interaction",
+        "kind": 2,
+        "importPath": "services.llm_service",
+        "description": "services.llm_service",
+        "peekOfCode": "def log_interaction(user_id=None, context=None, response=None, attachments=None):\n    \"\"\"\n    Registra os dados de interação para fins de observabilidade.\n    \"\"\"\n    log_entry = {\n        \"timestamp\": datetime.datetime.now().isoformat(),\n        \"user_id\": user_id, #Usuário que está usando \n        \"context_summary\": context[:100], # Contexto do usuário\n        \"full_context\": context,           # Para investigação\n        \"attachments\": attachments or [],",
+        "detail": "services.llm_service",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "ui.admin_ui",
+        "description": "ui.admin_ui",
+        "peekOfCode": "def main(set_page_config: bool = True) -> None:\n    _ensure_db_initialized()\n    if set_page_config:\n        st.set_page_config(page_title=APP_TITLE, layout=\"wide\")\n    st.title(\"Alea Lumen - Admin SQL\")\n    st.caption(f\"Banco local: {DB_PATH}\")\n    st.warning(\"Use com cuidado. Este painel executa SQL direto no banco local.\")\n    allow_write = st.toggle(\"Permitir comandos de escrita\", value=False)\n    readonly = not allow_write\n    default_sql = \"SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;\"",
+        "detail": "ui.admin_ui",
+        "documentation": {}
+    },
+    {
+        "label": "APP_TITLE",
+        "kind": 5,
+        "importPath": "ui.admin_ui",
+        "description": "ui.admin_ui",
+        "peekOfCode": "APP_TITLE = \"Alea Lumen - Admin SQL\"\nDB_TIMEOUT_SECONDS = 1.0\nSQL_TIMEOUT_SECONDS = float(os.getenv(\"SQL_TIMEOUT_SECONDS\", \"5\"))\ndef _strip_leading_comments(sql: str) -> str:\n    text = sql.lstrip()\n    while True:\n        if text.startswith(\"--\"):\n            newline = text.find(\"\\n\")\n            if newline == -1:\n                return \"\"",
+        "detail": "ui.admin_ui",
+        "documentation": {}
+    },
+    {
+        "label": "DB_TIMEOUT_SECONDS",
+        "kind": 5,
+        "importPath": "ui.admin_ui",
+        "description": "ui.admin_ui",
+        "peekOfCode": "DB_TIMEOUT_SECONDS = 1.0\nSQL_TIMEOUT_SECONDS = float(os.getenv(\"SQL_TIMEOUT_SECONDS\", \"5\"))\ndef _strip_leading_comments(sql: str) -> str:\n    text = sql.lstrip()\n    while True:\n        if text.startswith(\"--\"):\n            newline = text.find(\"\\n\")\n            if newline == -1:\n                return \"\"\n            text = text[newline + 1 :].lstrip()",
+        "detail": "ui.admin_ui",
+        "documentation": {}
+    },
+    {
+        "label": "SQL_TIMEOUT_SECONDS",
+        "kind": 5,
+        "importPath": "ui.admin_ui",
+        "description": "ui.admin_ui",
+        "peekOfCode": "SQL_TIMEOUT_SECONDS = float(os.getenv(\"SQL_TIMEOUT_SECONDS\", \"5\"))\ndef _strip_leading_comments(sql: str) -> str:\n    text = sql.lstrip()\n    while True:\n        if text.startswith(\"--\"):\n            newline = text.find(\"\\n\")\n            if newline == -1:\n                return \"\"\n            text = text[newline + 1 :].lstrip()\n            continue",
+        "detail": "ui.admin_ui",
+        "documentation": {}
+    },
+    {
+        "label": "build_theme_css",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def build_theme_css(colors: Dict[str, str]) -> str:\n    return f\"\"\"\n    <style>\n      :root {{\n        --app-bg: {colors[\"app_bg\"]};\n        --panel-bg: {colors[\"panel_bg\"]};\n        --panel-strong: {colors[\"panel_strong\"]};\n        --text: {colors[\"text\"]};\n        --muted: {colors[\"muted\"]};\n        --border: {colors[\"border\"]};",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "header_html",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def header_html(meta: Dict[str, Any]) -> str:\n    pill_html = \"\"\n    if meta:\n        pill_html = f'<div class=\"al-pill\">{meta.get(\"rows\", 0)} linhas ativas</div>'\n    return f\"\"\"\n        <div class=\"al-header\">\n          <div>\n            <h1>Alea Lumen <span>Chat</span></h1>\n            <p>Analise seu CSV com o poder da IA.</p>\n          </div>",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "empty_state_html",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def empty_state_html() -> str:\n    return \"\"\"\n        <div class=\"al-empty\">\n          <div class=\"al-empty-title\">Bem-vindo ao Alea Lumen</div>\n          <div>Suba um arquivo CSV para comecar a explorar seus dados.</div>\n        </div>\n        \"\"\"\ndef messages_html(messages: List[Dict[str, Any]], is_loading: bool = False) -> str:\n    parts = ['<div class=\"al-chat-body\">']\n    for message in messages:",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "messages_html",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def messages_html(messages: List[Dict[str, Any]], is_loading: bool = False) -> str:\n    parts = ['<div class=\"al-chat-body\">']\n    for message in messages:\n        role = message.get(\"role\", \"assistant\")\n        role_class = \"user\" if role == \"user\" else \"assistant\"\n        avatar = \"U\" if role_class == \"user\" else \"A\"\n        safe_content = html.escape(str(message.get(\"content\", \"\"))).replace(\"\\n\", \"<br>\")\n        parts.append(\n            f\"\"\"\n            <div class=\"al-chat-row {role_class}\">",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "info_banner_html",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def info_banner_html() -> str:\n    return \"\"\"\n        <div class=\"al-banner\">\n          Nenhum CSV carregado. O chat esta operando sem contexto de dados.\n        </div>\n        \"\"\"\ndef footer_html() -> str:\n    return \"\"\"\n        <div class=\"al-footer\">\n          A IA pode cometer erros em calculos e interpretacoes. Verifique os dados.",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "footer_html",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def footer_html() -> str:\n    return \"\"\"\n        <div class=\"al-footer\">\n          A IA pode cometer erros em calculos e interpretacoes. Verifique os dados.\n        </div>\n        \"\"\"\ndef csv_loaded_card_html(row_count: int, column_count: int) -> str:\n    return f\"\"\"\n            <div class=\"al-card success\">\n              <div class=\"al-card-title\">Carregado</div>",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
+        "label": "csv_loaded_card_html",
+        "kind": 2,
+        "importPath": "ui.chat_markup",
+        "description": "ui.chat_markup",
+        "peekOfCode": "def csv_loaded_card_html(row_count: int, column_count: int) -> str:\n    return f\"\"\"\n            <div class=\"al-card success\">\n              <div class=\"al-card-title\">Carregado</div>\n              <div class=\"al-card-row\">Linhas: {row_count}</div>\n              <div class=\"al-card-row\">Colunas: {column_count}</div>\n            </div>\n            \"\"\"",
+        "detail": "ui.chat_markup",
+        "documentation": {}
+    },
+    {
         "label": "init_session_state",
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def init_session_state() -> None:\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:\n        st.session_state.csv_context = \"\"\n    if \"csv_meta\" not in st.session_state:",
-        "detail": "ui.chat_ui",
-        "documentation": {}
-    },
-    {
-        "label": "apply_theme",
-        "kind": 2,
-        "importPath": "ui.chat_ui",
-        "description": "ui.chat_ui",
-        "peekOfCode": "def apply_theme(dark_mode: bool) -> None:\n    if dark_mode:\n        colors = {\n            \"app_bg\": \"#0b0f17\",\n            \"panel_bg\": \"#111827\",\n            \"panel_strong\": \"#0f172a\",\n            \"text\": \"#ffffff\",\n            \"muted\": \"#ffffff\",\n            \"border\": \"#1f2937\",\n            \"accent\": \"#3b82f6\",",
+        "peekOfCode": "def init_session_state() -> None:\n    \"\"\"Initialize Streamlit session state defaults.\"\"\"\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:\n        st.session_state.csv_context = \"\"",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -285,7 +1744,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_header() -> None:\n    meta = st.session_state.csv_meta\n    pill_html = \"\"\n    if meta:\n        pill_html = f'<div class=\"al-pill\">{meta.get(\"rows\", 0)} linhas ativas</div>'\n    st.markdown(\n        f\"\"\"\n        <div class=\"al-header\">\n          <div>\n            <h1>Alea Lumen <span>Chat</span></h1>",
+        "peekOfCode": "def render_header() -> None:\n    \"\"\"Render the top header with summary pill when available.\"\"\"\n    st.markdown(header_html(st.session_state.csv_meta), unsafe_allow_html=True)\ndef render_empty_state() -> None:\n    \"\"\"Render the empty-state panel when there are no messages.\"\"\"\n    st.markdown(empty_state_html(), unsafe_allow_html=True)\ndef render_messages(is_loading: bool = False) -> None:\n    \"\"\"Render the chat message list.\"\"\"\n    messages = st.session_state.messages\n    if not messages:",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -294,7 +1753,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_empty_state() -> None:\n    st.markdown(\n        \"\"\"\n        <div class=\"al-empty\">\n          <div class=\"al-empty-title\">Bem-vindo ao Alea Lumen</div>\n          <div>Suba um arquivo CSV para comecar a explorar seus dados.</div>\n        </div>\n        \"\"\",\n        unsafe_allow_html=True,\n    )",
+        "peekOfCode": "def render_empty_state() -> None:\n    \"\"\"Render the empty-state panel when there are no messages.\"\"\"\n    st.markdown(empty_state_html(), unsafe_allow_html=True)\ndef render_messages(is_loading: bool = False) -> None:\n    \"\"\"Render the chat message list.\"\"\"\n    messages = st.session_state.messages\n    if not messages:\n        render_empty_state()\n        return\n    st.markdown(",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -303,7 +1762,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_messages(is_loading: bool = False) -> None:\n    messages = st.session_state.messages\n    if not messages:\n        render_empty_state()\n        return\n    parts = ['<div class=\"al-chat-body\">']\n    for message in messages:\n        role = message.get(\"role\", \"assistant\")\n        role_class = \"user\" if role == \"user\" else \"assistant\"\n        avatar = \"U\" if role_class == \"user\" else \"A\"",
+        "peekOfCode": "def render_messages(is_loading: bool = False) -> None:\n    \"\"\"Render the chat message list.\"\"\"\n    messages = st.session_state.messages\n    if not messages:\n        render_empty_state()\n        return\n    st.markdown(\n        messages_html(messages, is_loading=is_loading),\n        unsafe_allow_html=True,\n    )",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -312,7 +1771,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_info_banner() -> None:\n    st.markdown(\n        \"\"\"\n        <div class=\"al-banner\">\n          Nenhum CSV carregado. O chat esta operando sem contexto de dados.\n        </div>\n        \"\"\",\n        unsafe_allow_html=True,\n    )\ndef render_footer() -> None:",
+        "peekOfCode": "def render_info_banner() -> None:\n    \"\"\"Render a warning banner when no CSV context is loaded.\"\"\"\n    st.markdown(info_banner_html(), unsafe_allow_html=True)\ndef render_footer() -> None:\n    \"\"\"Render the footer disclaimer.\"\"\"\n    st.markdown(footer_html(), unsafe_allow_html=True)\ndef load_csv(\n    uploaded_file: st.runtime.uploaded_file_manager.UploadedFile,\n    sep: str,\n    encoding: str,",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -321,7 +1780,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_footer() -> None:\n    st.markdown(\n        \"\"\"\n        <div class=\"al-footer\">\n          A IA pode cometer erros em calculos e interpretacoes. Verifique os dados.\n        </div>\n        \"\"\",\n        unsafe_allow_html=True,\n    )\ndef load_csv(",
+        "peekOfCode": "def render_footer() -> None:\n    \"\"\"Render the footer disclaimer.\"\"\"\n    st.markdown(footer_html(), unsafe_allow_html=True)\ndef load_csv(\n    uploaded_file: st.runtime.uploaded_file_manager.UploadedFile,\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> pd.DataFrame:\n    \"\"\"Read an uploaded CSV into a DataFrame.\"\"\"",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -330,7 +1789,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def load_csv(\n    uploaded_file: st.runtime.uploaded_file_manager.UploadedFile,\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> pd.DataFrame:\n    uploaded_file.seek(0)\n    return pd.read_csv(uploaded_file, sep=sep, encoding=encoding, decimal=decimal)\ndef maybe_update_csv(\n    uploaded_file: Optional[st.runtime.uploaded_file_manager.UploadedFile],",
+        "peekOfCode": "def load_csv(\n    uploaded_file: st.runtime.uploaded_file_manager.UploadedFile,\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> pd.DataFrame:\n    \"\"\"Read an uploaded CSV into a DataFrame.\"\"\"\n    uploaded_file.seek(0)\n    return pd.read_csv(uploaded_file, sep=sep, encoding=encoding, decimal=decimal)\ndef maybe_update_csv(",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -339,7 +1798,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def maybe_update_csv(\n    uploaded_file: Optional[st.runtime.uploaded_file_manager.UploadedFile],\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> None:\n    if uploaded_file is None:\n        return\n    cache_key = f\"{uploaded_file.name}:{uploaded_file.size}:{sep}:{encoding}:{decimal}\"\n    if st.session_state.csv_cache_key == cache_key:",
+        "peekOfCode": "def maybe_update_csv(\n    uploaded_file: Optional[st.runtime.uploaded_file_manager.UploadedFile],\n    sep: str,\n    encoding: str,\n    decimal: str,\n) -> None:\n    \"\"\"Load and cache CSV data only when file or settings change.\"\"\"\n    if uploaded_file is None:\n        return\n    cache_key = f\"{uploaded_file.name}:{uploaded_file.size}:{sep}:{encoding}:{decimal}\"",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -348,7 +1807,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def build_csv_context(\n    df: Optional[pd.DataFrame],\n    selected_columns: List[str],\n    max_rows: int,\n    mode: str,\n) -> Tuple[str, Dict[str, Any]]:\n    if df is None:\n        return \"\", {}\n    active_columns = selected_columns or list(df.columns)\n    work_df = df[active_columns].copy()",
+        "peekOfCode": "def build_csv_context(\n    df: Optional[pd.DataFrame],\n    selected_columns: List[str],\n    max_rows: int,\n    mode: str,\n) -> Tuple[str, Dict[str, Any]]:\n    \"\"\"Build a context payload (CSV or JSON) for the LLM.\"\"\"\n    if df is None:\n        return \"\", {}\n    active_columns = selected_columns or list(df.columns)",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -357,7 +1816,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def clear_chat() -> None:\n    st.session_state.messages = []\ndef clear_csv() -> None:\n    st.session_state.csv_df = None\n    st.session_state.csv_cache_key = None\n    st.session_state.csv_context = \"\"\n    st.session_state.csv_meta = {}\ndef call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    try:\n        from services import llm_service",
+        "peekOfCode": "def clear_chat() -> None:\n    \"\"\"Clear the chat history.\"\"\"\n    st.session_state.messages = []\ndef clear_csv() -> None:\n    \"\"\"Clear CSV data and related cached state.\"\"\"\n    st.session_state.csv_df = None\n    st.session_state.csv_cache_key = None\n    st.session_state.csv_context = \"\"\n    st.session_state.csv_meta = {}\ndef call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -366,7 +1825,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def clear_csv() -> None:\n    st.session_state.csv_df = None\n    st.session_state.csv_cache_key = None\n    st.session_state.csv_context = \"\"\n    st.session_state.csv_meta = {}\ndef call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    try:\n        from services import llm_service\n    except Exception:\n        return None, None",
+        "peekOfCode": "def clear_csv() -> None:\n    \"\"\"Clear CSV data and related cached state.\"\"\"\n    st.session_state.csv_df = None\n    st.session_state.csv_cache_key = None\n    st.session_state.csv_context = \"\"\n    st.session_state.csv_meta = {}\ndef call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    \"\"\"Call the LLM service if available, returning response and error.\"\"\"\n    try:\n        from services import llm_service",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -375,7 +1834,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    try:\n        from services import llm_service\n    except Exception:\n        return None, None\n    for name in (\"chat\", \"generate\", \"run\"):\n        fn = getattr(llm_service, name, None)\n        if callable(fn):\n            try:\n                return fn(payload), None",
+        "peekOfCode": "def call_llm(payload: Dict[str, Any]) -> Tuple[Optional[str], Optional[Exception]]:\n    \"\"\"Call the LLM service if available, returning response and error.\"\"\"\n    try:\n        from services import llm_service\n    except Exception:\n        return None, None\n    for name in (\"chat\", \"generate\", \"run\"):\n        fn = getattr(llm_service, name, None)\n        if callable(fn):\n            try:",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -384,7 +1843,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def fallback_response(user_message: str, csv_meta: Dict[str, Any]) -> str:\n    if csv_meta:\n        columns = \", \".join(csv_meta.get(\"selected_columns\", []))\n        summary = (\n            f\"CSV com {csv_meta.get('rows', 0)} linhas e \"\n            f\"{len(csv_meta.get('columns', []))} colunas. \"\n            f\"Colunas ativas: {columns}. \"\n            f\"Linhas no contexto: {csv_meta.get('context_rows', 0)}.\"\n        )\n    else:",
+        "peekOfCode": "def fallback_response(user_message: str, csv_meta: Dict[str, Any]) -> str:\n    \"\"\"Return a local fallback response when LLM is unavailable.\"\"\"\n    if csv_meta:\n        columns = \", \".join(csv_meta.get(\"selected_columns\", []))\n        summary = (\n            f\"CSV com {csv_meta.get('rows', 0)} linhas e \"\n            f\"{len(csv_meta.get('columns', []))} colunas. \"\n            f\"Colunas ativas: {columns}. \"\n            f\"Linhas no contexto: {csv_meta.get('context_rows', 0)}.\"\n        )",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -393,7 +1852,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def run_chat(user_message: str) -> str:\n    payload = {\n        \"message\": user_message,\n        \"history\": st.session_state.messages,\n        \"csv_context\": st.session_state.csv_context,\n        \"csv_meta\": st.session_state.csv_meta,\n        \"system_prompt\": st.session_state.system_prompt,\n    }\n    response, error = call_llm(payload)\n    if error is not None:",
+        "peekOfCode": "def run_chat(user_message: str) -> str:\n    \"\"\"Prepare payload and return the chat response.\"\"\"\n    payload = {\n        \"message\": user_message,\n        \"history\": st.session_state.messages,\n        \"csv_context\": st.session_state.csv_context,\n        \"csv_meta\": st.session_state.csv_meta,\n        \"system_prompt\": st.session_state.system_prompt,\n    }\n    response, error = call_llm(payload)",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -402,7 +1861,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_sidebar() -> None:\n    with st.sidebar:\n        st.header(\"Configuracoes\")\n        st.text_area(\n            \"Instrucao base do assistente\",\n            key=\"system_prompt\",\n            height=120,\n            placeholder=\"Ex: responda em portugues e cite dados do CSV quando possivel.\",\n        )\n        st.subheader(\"Aparencia e sessao\")",
+        "peekOfCode": "def render_sidebar() -> None:\n    \"\"\"Render sidebar controls for settings and CSV context.\"\"\"\n    with st.sidebar:\n        st.header(\"Navegacao\")\n        st.markdown(\n            f'<a href=\"{ADMIN_URL}\" target=\"_blank\" rel=\"noopener\">Abrir Admin SQL</a>',\n            unsafe_allow_html=True,\n        )\n        st.divider()\n        st.header(\"Configuracoes\")",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -411,7 +1870,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def render_chat() -> None:\n    render_header()\n    message_container = st.container()\n    banner_container = st.container()\n    input_container = st.container()\n    footer_container = st.container()\n    with input_container:\n        user_message = st.chat_input(\"Pergunte algo sobre seus dados...\")\n    if user_message:\n        st.session_state.messages.append({\"role\": \"user\", \"content\": user_message})",
+        "peekOfCode": "def render_chat() -> None:\n    \"\"\"Render the main chat area.\"\"\"\n    render_header()\n    message_container = st.container()\n    banner_container = st.container()\n    input_container = st.container()\n    footer_container = st.container()\n    with input_container:\n        user_message = st.chat_input(\"Pergunte algo sobre seus dados...\")\n    if user_message:",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -420,7 +1879,7 @@
         "kind": 2,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "def main() -> None:\n    st.set_page_config(page_title=APP_TITLE, layout=\"wide\")\n    init_session_state()\n    apply_theme(st.session_state.dark_mode)\n    render_sidebar()\n    render_chat()\nif __name__ == \"__main__\":\n    main()",
+        "peekOfCode": "def main(set_page_config: bool = True) -> None:\n    \"\"\"Streamlit entrypoint.\"\"\"\n    if set_page_config:\n        st.set_page_config(page_title=APP_TITLE, layout=\"wide\")\n    init_session_state()\n    init_theme_state()\n    if set_page_config:\n        apply_theme(st.session_state.get(\"dark_mode\", False))\n    render_sidebar()\n    render_chat()",
         "detail": "ui.chat_ui",
         "documentation": {}
     },
@@ -429,8 +1888,98 @@
         "kind": 5,
         "importPath": "ui.chat_ui",
         "description": "ui.chat_ui",
-        "peekOfCode": "APP_TITLE = \"Alea Lumen - Chat\"\ndef init_session_state() -> None:\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:\n        st.session_state.csv_context = \"\"",
+        "peekOfCode": "APP_TITLE = \"Alea Lumen - Chat\"\nADMIN_URL = os.getenv(\"ADMIN_URL\", \"?page=admin\")\ndef init_session_state() -> None:\n    \"\"\"Initialize Streamlit session state defaults.\"\"\"\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None",
         "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "ADMIN_URL",
+        "kind": 5,
+        "importPath": "ui.chat_ui",
+        "description": "ui.chat_ui",
+        "peekOfCode": "ADMIN_URL = os.getenv(\"ADMIN_URL\", \"?page=admin\")\ndef init_session_state() -> None:\n    \"\"\"Initialize Streamlit session state defaults.\"\"\"\n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n    if \"csv_df\" not in st.session_state:\n        st.session_state.csv_df = None\n    if \"csv_cache_key\" not in st.session_state:\n        st.session_state.csv_cache_key = None\n    if \"csv_context\" not in st.session_state:",
+        "detail": "ui.chat_ui",
+        "documentation": {}
+    },
+    {
+        "label": "init_theme_state",
+        "kind": 2,
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "peekOfCode": "def init_theme_state() -> None:\n    \"\"\"Ensure the theme preference exists in session state.\"\"\"\n    if _DARK_MODE_KEY not in st.session_state:\n        st.session_state[_DARK_MODE_KEY] = False\ndef apply_theme(dark_mode: bool) -> None:\n    \"\"\"Render theme CSS based on the selected mode.\"\"\"\n    if dark_mode:\n        colors = {\n            \"app_bg\": \"#0b0f17\",\n            \"panel_bg\": \"#111827\",",
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "apply_theme",
+        "kind": 2,
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "peekOfCode": "def apply_theme(dark_mode: bool) -> None:\n    \"\"\"Render theme CSS based on the selected mode.\"\"\"\n    if dark_mode:\n        colors = {\n            \"app_bg\": \"#0b0f17\",\n            \"panel_bg\": \"#111827\",\n            \"panel_strong\": \"#0f172a\",\n            \"text\": \"#ffffff\",\n            \"muted\": \"#ffffff\",\n            \"border\": \"#1f2937\",",
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "render_theme_toggle",
+        "kind": 2,
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "peekOfCode": "def render_theme_toggle() -> None:\n    \"\"\"Render the dark mode toggle in the main area (not sidebar).\"\"\"\n    init_theme_state()\n    spacer, toggle_col = st.columns([6, 1], gap=\"small\")\n    with toggle_col:\n        st.toggle(\"Modo escuro\", key=_DARK_MODE_KEY)",
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "_DARK_MODE_KEY",
+        "kind": 5,
+        "importPath": "ui.theme",
+        "description": "ui.theme",
+        "peekOfCode": "_DARK_MODE_KEY = \"dark_mode\"\ndef init_theme_state() -> None:\n    \"\"\"Ensure the theme preference exists in session state.\"\"\"\n    if _DARK_MODE_KEY not in st.session_state:\n        st.session_state[_DARK_MODE_KEY] = False\ndef apply_theme(dark_mode: bool) -> None:\n    \"\"\"Render theme CSS based on the selected mode.\"\"\"\n    if dark_mode:\n        colors = {\n            \"app_bg\": \"#0b0f17\",",
+        "detail": "ui.theme",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "kind": 2,
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "peekOfCode": "def log(message: str) -> None:\n    \"\"\"Print a debug line to console when DEBUG is enabled.\"\"\"\n    if not _enabled():\n        return\n    timestamp = time.strftime(\"%H:%M:%S\")\n    print(f\"[DEBUG {timestamp}] {message}\")\n@contextmanager\ndef time_block(label: str) -> Iterator[None]:\n    \"\"\"Log the elapsed time for a labeled block when DEBUG is enabled.\"\"\"\n    if not _enabled():",
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "time_block",
+        "kind": 2,
+        "importPath": "utils.debug",
+        "description": "utils.debug",
+        "peekOfCode": "def time_block(label: str) -> Iterator[None]:\n    \"\"\"Log the elapsed time for a labeled block when DEBUG is enabled.\"\"\"\n    if not _enabled():\n        yield\n        return\n    start = time.perf_counter()\n    try:\n        yield\n    finally:\n        elapsed_ms = (time.perf_counter() - start) * 1000",
+        "detail": "utils.debug",
+        "documentation": {}
+    },
+    {
+        "label": "reset_rerun_guard",
+        "kind": 2,
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "peekOfCode": "def reset_rerun_guard() -> None:\n    \"\"\"Reset the rerun guard for the current execution.\"\"\"\n    st.session_state[_RERUN_FLAG] = False\ndef safe_rerun() -> bool:\n    \"\"\"Trigger a rerun once per execution. Returns True if requested.\"\"\"\n    if st.session_state.get(_RERUN_FLAG):\n        return False\n    st.session_state[_RERUN_FLAG] = True\n    try:\n        st.rerun()",
+        "detail": "utils.rerun",
+        "documentation": {}
+    },
+    {
+        "label": "safe_rerun",
+        "kind": 2,
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "peekOfCode": "def safe_rerun() -> bool:\n    \"\"\"Trigger a rerun once per execution. Returns True if requested.\"\"\"\n    if st.session_state.get(_RERUN_FLAG):\n        return False\n    st.session_state[_RERUN_FLAG] = True\n    try:\n        st.rerun()\n    except Exception:\n        st.experimental_rerun()\n    return True",
+        "detail": "utils.rerun",
+        "documentation": {}
+    },
+    {
+        "label": "_RERUN_FLAG",
+        "kind": 5,
+        "importPath": "utils.rerun",
+        "description": "utils.rerun",
+        "peekOfCode": "_RERUN_FLAG = \"_rerun_pending\"\ndef reset_rerun_guard() -> None:\n    \"\"\"Reset the rerun guard for the current execution.\"\"\"\n    st.session_state[_RERUN_FLAG] = False\ndef safe_rerun() -> bool:\n    \"\"\"Trigger a rerun once per execution. Returns True if requested.\"\"\"\n    if st.session_state.get(_RERUN_FLAG):\n        return False\n    st.session_state[_RERUN_FLAG] = True\n    try:",
+        "detail": "utils.rerun",
         "documentation": {}
     },
     {
@@ -438,8 +1987,35 @@
         "kind": 2,
         "importPath": "app",
         "description": "app",
-        "peekOfCode": "def main() -> None:\n    _ensure_project_root_on_path()\n    from ui.chat_ui import main as chat_main\n    chat_main()\nif __name__ == \"__main__\":\n    main()",
+        "peekOfCode": "def main() -> None:\n    _ensure_project_root_on_path()\n    reset_rerun_guard()\n    log(\"app: start\")\n    with time_block(\"app: set_page_config\"):\n        st.set_page_config(page_title=\"Alea Lumen\", layout=\"wide\")\n    init_theme_state()\n    apply_theme(st.session_state.get(\"dark_mode\", False))\n    render_theme_toggle()\n    current = _get_query_param(\"page\") or DEFAULT_ROUTE",
         "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "KEY",
+        "kind": 5,
+        "importPath": "diagnostico_banco",
+        "description": "diagnostico_banco",
+        "peekOfCode": "KEY = os.getenv(\"GOOGLE_API_KEY\")\nprint(\"--- 🕵️‍♂️ INICIANDO DIAGNÓSTICO DO BANCO ---\")\nif not KEY:\n    print(\"❌ ERRO: Arquivo .env não encontrado ou sem chave.\")\n    exit()\nprint(f\"🔑 Chave detectada: {KEY[:5]}... (OK)\")\n# TESTE 1: Tentar gerar um embedding (Sem banco de dados)\nprint(\"\\n1. Testando conexão com API de Embeddings do Google...\")\ntry:\n    # Vamos tentar o modelo mais antigo e compatível primeiro",
+        "detail": "diagnostico_banco",
+        "documentation": {}
+    },
+    {
+        "label": "pasta_banco",
+        "kind": 5,
+        "importPath": "diagnostico_banco",
+        "description": "diagnostico_banco",
+        "peekOfCode": "pasta_banco = \"./chroma_db_teste\"\n# Limpa teste anterior se existir\nif os.path.exists(pasta_banco):\n    shutil.rmtree(pasta_banco)\ntry:\n    vectorstore = Chroma(\n        collection_name=\"teste_diagnostico\",\n        embedding_function=embeddings,\n        persist_directory=pasta_banco\n    )",
+        "detail": "diagnostico_banco",
+        "documentation": {}
+    },
+    {
+        "label": "NOME_ARQUIVO",
+        "kind": 5,
+        "importPath": "gerar_pdf",
+        "description": "gerar_pdf",
+        "peekOfCode": "NOME_ARQUIVO = \"teste_oficial.pdf\"\nprint(f\"Criando {NOME_ARQUIVO}...\")\ntry:\n    c = canvas.Canvas(NOME_ARQUIVO)\n    c.setFont(\"Helvetica\", 12)\n    # Escrevendo conteúdo de texto real\n    c.drawString(50, 800, \"RELATÓRIO CONFIDENCIAL - PROJETO ALEA-LUMEN\")\n    c.drawString(50, 780, \"---------------------------------------------\")\n    c.drawString(50, 750, \"Este documento serve para validar o MVP.\")\n    c.drawString(50, 730, \"A senha secreta de acesso é: GIRASSOL.\")",
+        "detail": "gerar_pdf",
         "documentation": {}
     }
 ]
