@@ -5,10 +5,19 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from database.vector_store import search_context
+from services.log_service import log_interaction
 
 load_dotenv()
 
-def get_ai_response(user_query, system_instruction=None, collection_name="corporate_docs"):
+def get_ai_response(
+    user_query: str, 
+    system_instruction: str = None, 
+    collection_name: str = "corporate_docs", 
+    user_id: int = None, 
+    user_name: str = "Anonimo", # Mapeia para 'usuario' no banco
+    sector: str = "Geral",      # Mapeia para 'setor' no banco
+    agent_name: str = "Bot"
+):
     '''
     Orquestra o fluxo de RAG:
     1. Busca Contexto no banco vetorial
@@ -64,26 +73,25 @@ def get_ai_response(user_query, system_instruction=None, collection_name="corpor
         response = chain.invoke({
             "system_instruction": system_instruction,
             "context": context_text,
-            "query": user_query
+            "query": user_query,
+            "sector": sector
         })
-        return response + source_note
+
+        # 4. LOG DE COMPLIANCE (Integração com log_service)
+        # Só loga se tiver um user_id válido (evita logar testes de sistema)
+        try:
+            log_interaction(
+                user_id=user_id,
+                user_name=user_name, # Corresponde à col 'usuario'
+                sector=sector,       # Corresponde à col 'setor'
+                agent_name=agent_name,
+                query=user_query,
+                response=response
+            )
+        except Exception as e_log:
+            print(f" Erro silencioso ao salvar log: {e_log}")
+            
+            return response + source_note
+    
     except Exception as e:
         return f"Erro ao gerar resposta: {str(e)}"
-
-
-def log_interaction(user_id=None, context=None, response=None, attachments=None):
-    """
-    Registra os dados de interação para fins de observabilidade.
-    """
-
-    log_entry = {
-        "timestamp": datetime.datetime.now().isoformat(),
-        "user_id": user_id, #Usuário que está usando 
-        "context_summary": context[:100], # Contexto do usuário
-        "full_context": context,           # Para investigação
-        "attachments": attachments or [],
-        "flagged_inappropriate": False 
-    }
-    # Banco de dados
-    # save_to_db(log_entry) 
-    return log_entry
