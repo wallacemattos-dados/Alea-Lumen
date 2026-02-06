@@ -3,14 +3,28 @@ import os
 from dotenv import load_dotenv
 import shutil
 import chromadb
-from langchain_huggingface import HuggingFaceEmbeddings
+from sentence_transformers import SentenceTransformer
+from langchain_core.embeddings import Embeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
+import streamlit as st
+from typing import List
 
 PERSIST_DIRECTORY = "./chroma_db"
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
+class SentenceTransformerEmbeddings(Embeddings):
+    def __init__(self, model_name: str):
+        self.model = SentenceTransformer(model_name)
 
+    def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        return self.model.encode(texts).tolist()
+
+    def embed_query(self, text: str) -> List[float]:
+        return self.model.encode(text).tolist()
+
+
+@st.cache_resource
 def get_vectorstore():
   """
     Inicializa ou carrega o banco de dados vetorial (ChromaDB). Usando modelo local
@@ -18,7 +32,7 @@ def get_vectorstore():
     """
   print(f"Carregando modelo de Embeddings Local")
 
-  embedding_function = HuggingFaceEmbeddings(
+  embedding_function = SentenceTransformerEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
     )
 

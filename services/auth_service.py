@@ -55,7 +55,7 @@ def log_error(action: str, message: str, details: str = None, token: str = None)
 
 def audit_event(action: str, user_id_target: int, details: dict | None = None, token: str | None = None, user_id_admin: int | None = None):
     """
-    Registra eventos de auditoria (CRUD de users) na tabela audit_users.
+    Registra eventos de auditoria (CRUD de users) na tabela users.
     - user_id_admin: quem executou (admin). Se não for passado, tenta extrair do token.
     - user_id_target: usuário afetado pela ação.
     - action: ex: users.create / users.update / users.delete
@@ -73,7 +73,7 @@ def audit_event(action: str, user_id_target: int, details: dict | None = None, t
 
         with connection.get_connection() as conn:
             conn.execute("""
-                INSERT INTO audit_users (user_id_admin, user_id_target, action, details, created_at)
+                INSERT INTO users (user_id_admin, user_id_target, action, details, created_at)
                 VALUES (?, ?, ?, ?, ?)
             """, (actor_id, user_id_target, action, details_str, datetime.datetime.now()))
             conn.commit()
