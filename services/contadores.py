@@ -4,12 +4,15 @@ import datetime
 import os
 import sys
 from pathlib import Path
+#Para ler contexto---------------------------------------------------------------------
+from database.vector_store import get_vectorstore, search_context
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from database.connection import get_connection
+from services.llm_service import get_ai_response
 
 # ====== FUNÇÕES PARA OBTER DADOS DOS USUÁRIOS ======
 
@@ -187,169 +190,187 @@ def log_interaction(user_id=None, context=None, response=None, attachments=None)
     return log_entry
 #-----------------------------------------------------------------------------------------------------------------
 
-#Integrando a document_service com o sistema de analytics de contexto
-#Aqui estámos contabilizando os contextos acessados sem armazenar dados dos usuários
-#Estamos puxando os dados de llm_service.py para registrar as interações
-
-
-'''
-class ContextAnalytics:
-    """
-    Sistema de análise de contextos sem divulgar dados dos usuários.
-    Contabiliza quantas vezes cada contexto foi acessado.
-    """
-   
-    def __init__(self, storage_file="context_analytics.json"):
-        """
-        Inicializa o sistema de analytics.
-       
-        Args:
-            storage_file: Arquivo onde os dados de contabilização serão armazenados
-        """
-        self.storage_file = storage_file
-        self.context_access_count = defaultdict(int)
-        self.load_from_file()
-   
-    def load_from_file(self):
-        """Carrega os dados de contabilização do arquivo."""
-        if os.path.exists(self.storage_file):
-            try:
-                with open(self.storage_file, 'r', encoding='utf-8') as f:
-                    data = json.load(f)
-                    self.context_access_count = defaultdict(int, data)
-            except (json.JSONDecodeError, IOError):
-                self.context_access_count = defaultdict(int)
-        else:
-            self.context_access_count = defaultdict(int)
-   
-    def save_to_file(self):
-        """Salva os dados de contabilização no arquivo."""
-        try:
-            with open(self.storage_file, 'w', encoding='utf-8') as f:
-                json.dump(dict(self.context_access_count), f, indent=2, ensure_ascii=False)
-        except IOError as e:
-            print(f"Erro ao salvar dados de analytics: {e}")
-   
-    def record_context_access(self, context, user_id=None, response=None, attachments=None):
-        """
-        Registra um acesso a um contexto (sem armazenar dados do usuário).
-       
-        Args:
-            context: O contexto que foi acessado
-            user_id: ID do usuário (será registrado apenas no log_interaction, não aqui)
-            response: Resposta fornecida
-            attachments: Anexos associados
-           
-        Returns:
-            dict com o registro de contabilização
-        """
-       
-        # Registra no sistema de logging (com dados do usuário)
-        log_entry = log_interaction(
-            user_id=user_id,
-            context=context,
-            response=response,
-            attachments=attachments
-        )
-       
-        # Contabiliza acesso ao contexto (SEM dados do usuário)
-        context_key = context[:50] if context else "contexto_vazio"  # Resumo do contexto
-        self.context_access_count[context_key] += 1
-       
-        # Salva os dados
-        self.save_to_file()
-       
-        return {
-            "timestamp": datetime.datetime.now().isoformat(),
-            "context_summary": context_key,
-            "total_accesses": self.context_access_count[context_key],
-            "log_entry": log_entry
-        }
-   
-    def get_context_statistics(self):
-        """
-        Retorna estatísticas de acesso aos contextos (sem divulgar dados dos usuários).
-       
-        Returns:
-            dict com contextos e seus respectivos números de acessos, ordenado por acessos
-        """
-        sorted_contexts = sorted(
-            self.context_access_count.items(),
-            key=lambda x: x[1],
-            reverse=True
-        )
-       
-        return {
-            "total_unique_contexts": len(self.context_access_count),
-            "total_accesses": sum(self.context_access_count.values()),
-            "contexts": [
-                {
-                    "contexto": ctx,
-                    "acessos": count
-                }
-                for ctx, count in sorted_contexts
-            ]
-        }
-   
-    def get_top_contexts(self, limit=10):
-        """
-        Retorna os N contextos mais acessados.
-       
-        Args:
-            limit: Número de contextos a retornar
-           
-        Returns:
-            Lista com os top contextos
-        """
-        stats = self.get_context_statistics()
-        return stats["contexts"][:limit]
-   
-    def reset_statistics(self):
-        """Reseta todas as estatísticas (use com cuidado!)."""
-        self.context_access_count = defaultdict(int)
-        self.save_to_file()
-        print("Estatísticas resetadas com sucesso!")
-
-
-
-# Instância global para uso em toda a aplicação
-analytics = ContextAnalytics()
-
-
-
-
-def track_context(context, user_id=None, response=None, attachments=None):
-    """
-    Função de conveniência para registrar acesso a um contexto.
-   
-    Exemplo de uso:
-        from doc import track_context
-        track_context("contexto A", user_id="user123")
-    """
-    return analytics.record_context_access(context, user_id, response, attachments)
-
-
-
-def show_context_report():
-    """Exibe um relatório formatado dos contextos mais acessados."""
-    stats = analytics.get_context_statistics()
-   
-    print("\n" + "="*60)
-    print("RELATÓRIO DE ACESSOS A CONTEXTOS")
-    print("="*60)
-    print(f"Total de contextos únicos: {stats['total_unique_contexts']}")
-    print(f"Total de acessos: {stats['total_accesses']}")
-    print("-"*60)
-   
-    for item in stats['contexts']:
-        print(f"Contexto: {item['contexto'][:40]:<40} | Acessos: {item['acessos']:>5}")
-   
-    print("="*60 + "\n")
-    
-    return stats
-'''
-
 
 if __name__ == "__main__":
     show_sector_users_table()
     show_total_users_table()
+
+
+#-----------------------------------------------------------------------------------------------------------------
+# Nessa parte do código estamos mostrando a tabela de atualizações que foram feitas nos cadastros dos usuários 
+# importando a tabela audit_users do arquivo init_db.py e mostrando ela formatada para o usuário, mostrando o que foi atualizado, quem fez a atualização e quando foi feita a atualização
+
+
+def get_audit_users():
+    """
+    Retorna todos os registros da tabela audit_users.
+
+    Returns:
+        Lista de dicts com todas as colunas da tabela audit_users.
+    """
+    conn = get_connection()
+    if not conn:
+        return []
+
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        SELECT id, user_id_admin, user_id_target, action, details, created_at
+        FROM audit_users
+        ORDER BY created_at DESC
+        """
+    )
+    rows = cursor.fetchall()
+    conn.close()
+
+    return [
+        {
+            "id": row[0],
+            "user_id_admin": row[1],
+            "user_id_target": row[2],
+            "action": row[3],
+            "details": row[4],
+            "created_at": row[5],
+        }
+        for row in rows
+    ]
+
+
+def show_audit_users_table():
+    """
+    Exibe a tabela audit_users com todas as colunas.
+    """
+    rows = get_audit_users()
+
+    print("\n" + "=" * 110)
+    print("AUDITORIA DE USUARIOS (audit_users)")
+    print("=" * 110)
+    print(
+        f"{'ID':<6} {'ADMIN':<10} {'ALVO':<10} {'ACAO':<20} {'DETALHES':<40} {'CRIADO EM':<20}"
+    )
+    print("-" * 110)
+
+    for item in rows:
+        details = item["details"] if item["details"] is not None else ""
+        print(
+            f"{item['id']:<6} {item['user_id_admin']:<10} {item['user_id_target']:<10} "
+            f"{item['action']:<20} {details:<40} {item['created_at']:<20}"
+        )
+
+    print("=" * 110 + "\n")
+
+    return rows
+
+if __name__ == "__main__":
+    show_audit_users_table()
+
+#-----------------------------------------------------------------------------------------------------------------------
+# Nessa parte do código estamos exportando os contexto 
+
+CONTEXT_USAGE_FILE = PROJECT_ROOT / "config" / "context_usage.json"
+
+
+def _normalize_context_text(context_text):
+    if not context_text:
+        return ""
+    return " ".join(context_text.split())
+
+
+def _load_context_usage():
+    if not CONTEXT_USAGE_FILE.exists():
+        return {}
+    try:
+        with open(CONTEXT_USAGE_FILE, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def _save_context_usage(data):
+    CONTEXT_USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(CONTEXT_USAGE_FILE, "w", encoding="utf-8") as file:
+        json.dump(data, file, ensure_ascii=True, indent=2)
+
+
+def _build_context_text(user_query, k=4):
+    docs = search_context(user_query, k=k)
+    if not docs:
+        return "Nenhum documento específico encontrado no banco de dados."
+    return "\n\n".join([doc.page_content for doc in docs])
+
+
+def record_context_usage(user_query, user_id=None, k=4):
+    context_text = _build_context_text(user_query, k=k)
+    entry = record_context_text_usage(context_text, user_id=user_id)
+    return context_text, entry
+
+
+def record_context_text_usage(context_text, user_id=None):
+    normalized = _normalize_context_text(context_text)
+    if not normalized:
+        return None
+
+    data = _load_context_usage()
+    entry = data.get(normalized, {
+        "count": 0,
+        "last_seen": None,
+        "sample": context_text,
+        "user_ids": []
+    })
+
+    entry["count"] += 1
+    entry["last_seen"] = datetime.datetime.now().isoformat()
+    if user_id and user_id not in entry["user_ids"]:
+        entry["user_ids"].append(user_id)
+
+    data[normalized] = entry
+    _save_context_usage(data)
+    return entry
+
+
+def get_contexts_ranking(limit=20):
+    data = _load_context_usage()
+    ordered = sorted(data.items(), key=lambda item: item[1].get("count", 0), reverse=True)
+    ranking = []
+    for idx, (context_key, entry) in enumerate(ordered[:limit]):
+        sample = entry.get("sample", "")
+        preview = sample if len(sample) <= 90 else f"{sample[:87]}..."
+        ranking.append({
+            "ranking": idx + 1,
+            "total": entry.get("count", 0),
+            "contexto": preview,
+            "last_seen": entry.get("last_seen")
+        })
+    return ranking
+
+
+def show_contexts_ranking_table(limit=20):
+    ranking = get_contexts_ranking(limit=limit)
+    print("\n" + "=" * 110)
+    print("RANKING DOS 20 CONTEXTOS MAIS ACESSADOS")
+    print("=" * 110)
+    print(f"{'RANKING':<10} {'TOTAL':<10} {'ULTIMO USO':<24} {'CONTEXTO (PREVIEW)':<60}")
+    print("-" * 110)
+
+    for item in ranking:
+        last_seen = item["last_seen"] or "-"
+        print(
+            f"{item['ranking']:<10} {item['total']:<10} {last_seen:<24} {item['contexto']:<60}"
+        )
+
+    print("=" * 110 + "\n")
+    return ranking
+
+
+def get_ai_response_with_context_tracking(user_query, user_id=None, system_instruction=None, k=4):
+    response = get_ai_response(user_query, system_instruction=system_instruction)
+    context_text, entry = record_context_usage(user_query, user_id=user_id, k=k)
+    return response, context_text, entry
+
+
+
+
+
+
+
+
