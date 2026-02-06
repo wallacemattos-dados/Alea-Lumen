@@ -4,20 +4,20 @@ from database import connection
 
 def init_interaction_db():
     """
-    Creates the specific table for chat auditing (Compliance).
-    Links to the existing 'users' table found in db_users.db.
+    Cria a tabela de interações com colunas para Auditoria (Tópico e Anexos).
     """
     with connection.get_connection() as conn:
-        # We use the existing connection structure
         conn.execute('''
             CREATE TABLE IF NOT EXISTS interactions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id INTEGER,
-                user_name TEXT,         -- Denormalized for easier display
-                sector TEXT,            -- Denormalized for easier display
+                user_name TEXT,
+                sector TEXT,
                 agent_name TEXT,
-                user_query TEXT,
-                ai_response TEXT,
+                user_query TEXT,         -- Conteúdo restrito
+                ai_response TEXT,        -- Conteúdo restrito
+                topic_category TEXT,     -- NOVO: Teor para Compliance
+                attached_files TEXT,     -- NOVO: Rastreabilidade de arquivos
                 input_tokens INTEGER,
                 output_tokens INTEGER,
                 total_tokens INTEGER,
@@ -27,11 +27,12 @@ def init_interaction_db():
         ''')
         conn.commit()
 
-def log_interaction(user_id: int, user_name: str, sector: str, agent_name: str, query: str, response: str):
+def log_interaction(user_id, user_name, sector, agent_name, query, response, topic="Geral", files=""):
     """
-    Logs a chat interaction into the database.
+    Registra a interação completa.
+    Os parâmetros 'topic' e 'files' são opcionais para compatibilidade, mas ideais para compliance.
     """
-    # Token estimation (approx. 4 chars per token)
+    # Estimativa de tokens
     input_tokens = len(query) // 4
     output_tokens = len(response) // 4
     total_tokens = input_tokens + output_tokens
@@ -42,42 +43,51 @@ def log_interaction(user_id: int, user_name: str, sector: str, agent_name: str, 
         with connection.get_connection() as conn:
             conn.execute('''
                 INSERT INTO interactions 
-                (user_id, user_name, sector, agent_name, user_query, ai_response, input_tokens, output_tokens, total_tokens, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ''', (user_id, user_name, sector, agent_name, query, response, input_tokens, output_tokens, total_tokens, timestamp))
+                (user_id, user_name, sector, agent_name, user_query, ai_response, topic_category, attached_files, input_tokens, output_tokens, total_tokens, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ''', (user_id, user_name, sector, agent_name, query, response, topic, files, input_tokens, output_tokens, total_tokens, timestamp))
             conn.commit()
     except Exception as e:
-        # Fallback print, as we shouldn't break the chat flow
-        print(f"Error saving chat interaction: {e}")
+        print(f"⚠️ Erro ao salvar log de interação: {e}")
 
-def get_logs_dataframe():
+def get_compliance_dataframe():
     """
-    Returns interaction data formatted for the Dashboard (Pandas).
+    Retorna o DataFrame 'Blindado' para o Compliance.
+    Renomeia as colunas para ficar bonito na tela e NÃO traz o texto cru.
+    """
+    query = """
+        SELECT created_at, user_name, sector, agent_name, 
+               topic_category as 'Teor da Conversa', 
+               attached_files as 'Anexos Usados', 
+               total_tokens 
+        FROM interactions ORDER BY id DESC
     """
     with connection.get_connection() as conn:
         try:
-            # Reads directly from the DB into a DataFrame
-            df = pd.read_sql_query("SELECT * FROM interactions ORDER BY id DESC", conn)
+            df = pd.read_sql_query(query, conn)
             return df
-        except Exception:
+        except Exception as e:
+            print(f"Erro ao ler logs: {e}")
+            return pd.DataFrame()
+
+def get_logs_dataframe():
+    """Retorna todos os dados (para uso Admin/Debug se necessário)"""
+    with connection.get_connection() as conn:
+        try:
+            return pd.read_sql_query("SELECT * FROM interactions ORDER BY id DESC", conn)
+        except:
             return pd.DataFrame()
 
 def get_top_topics_text():
-    """
-    Retrieves the last 50 questions for AI semantic analysis.
-    """
+    """Recupera textos para a IA fazer a análise de tendências"""
     try:
         with connection.get_connection() as conn:
             cursor = conn.execute("SELECT user_query FROM interactions ORDER BY id DESC LIMIT 50")
             rows = cursor.fetchall()
-        
-        if not rows:
-            return ""
-        
-        # Joins the questions (row[0] is the user_query column)
-        return "\n".join([row[0] for row in rows])
-    except Exception:
+            if not rows: return ""
+            return "\n".join([row[0] for row in rows])
+    except:
         return ""
 
-# Ensures the table exists upon import
+# Garante que a tabela exista
 init_interaction_db()

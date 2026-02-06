@@ -1,5 +1,6 @@
 import datetime
 import os
+import json
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -28,15 +29,16 @@ def get_ai_response(
     if not API_KEY:
         return "Erro: GOOGLE_API_KEY não configurada no arquivo .env"
     try:      
-        # 1. Busca o contexto a partir dos 4 trechos mais relevantes      
+        # 1. Recuperar Contexto e Arquivos
         docs = search_context(user_query, k=4, collection_name=collection_name)
+        
+        context_text = ""
+        files_list = []
+        
         if docs:
-            context_text = "\n\n".join([doc.page_content for doc in docs])
-            sources = list(set([doc.metadata.get('source', 'Desconhecido') for doc in docs]))
-            source_note = f"\n\n(Fontes utilizadas: {', '.join(sources)})"
-        else:
-            context_text = "Nenhum documento específico encontrado no banco de dados."
-            source_note = ""
+            context_text = "\n\n".join([doc.page_content.strip() for doc in docs])
+            # Extrai nomes únicos dos arquivos usados
+            files_list = list(set([doc.metadata.get('source', 'Desconhecido') for doc in docs]))
 
         #2. Configuração do modelo (Google Gemini)
         llm = ChatGoogleGenerativeAI(
@@ -55,43 +57,56 @@ def get_ai_response(
         
         template = """
         {system_instruction}
-
-        Use EXCLUSIVAMENTE o contexto abaixo para responder à pergunta do usuário.
-        Se a resposta não estiver no contexto, diga que não encontrou a informação nos documentos.
         
-        --- CONTEXTO ---
-        {context}
-        ----------------
+        CONTEXTO: {context}
+        PERGUNTA: {query}
         
-        Pergunta do Usuário: {query}
+        --- INSTRUÇÃO DE SAÍDA ---
+        Você deve gerar um JSON puro com dois campos:
+        1. "resposta": A resposta amigável para o usuário.
+        2. "teor": Uma frase curta (máx 5 palavras) resumindo o tema técnico da pergunta (ex: "Análise de Contrato", "Erro Python", "Dúvida de RH").
+        
+        Responda APENAS o JSON.
         """
 
         prompt = ChatPromptTemplate.from_template(template)
-
-        #4. Execução
         chain = prompt | llm | StrOutputParser()
-        response = chain.invoke({
-            "system_instruction": system_instruction,
+
+
+        raw_result = chain.invoke({
+            "system_instruction": system_instruction or "Você é um assistente útil.",
             "context": context_text,
-            "query": user_query,
-            "sector": sector
+            "query": user_query
         })
+
+        try:
+            # Limpeza básica caso a IA coloque crase (```json ...)
+            clean_json = raw_result.replace("```json", "").replace("```", "").strip()
+            parsed = json.loads(clean_json)
+            
+            final_response = parsed.get("resposta", "Erro ao processar resposta.")
+            topic_category = parsed.get("teor", "Geral")
+            
+        except:
+            # Fallback se a IA falhar no JSON
+            final_response = raw_result
+            topic_category = "Tópico Não Identificado"
 
         # 4. LOG DE COMPLIANCE (Integração com log_service)
         # Só loga se tiver um user_id válido (evita logar testes de sistema)
-        try:
+        if user_id:
             log_interaction(
-                user_id=user_id,
-                user_name=user_name, # Corresponde à col 'usuario'
-                sector=sector,       # Corresponde à col 'setor'
-                agent_name=agent_name,
-                query=user_query,
-                response=response
+                user_id=user_id, 
+                user_name=user_name, 
+                sector=sector, 
+                agent_name=agent_name, 
+                query=user_query, 
+                response=final_response, 
+                topic=topic_category,    # <--- O Compliance verá isso
+                files=files_str          # <--- O Compliance verá isso
             )
-        except Exception as e_log:
-            print(f" Erro silencioso ao salvar log: {e_log}")
-            
-            return response + source_note
+
+        return final_response
     
     except Exception as e:
         return f"Erro ao gerar resposta: {str(e)}"
