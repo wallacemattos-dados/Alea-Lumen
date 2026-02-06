@@ -8,7 +8,7 @@ from database.vector_store import search_context
 
 load_dotenv()
 
-def get_ai_response(user_query, system_instruction=None):
+def get_ai_response(user_query, system_instruction=None, collection_name="corporate_docs"):
     '''
     Orquestra o fluxo de RAG:
     1. Busca Contexto no banco vetorial
@@ -20,7 +20,7 @@ def get_ai_response(user_query, system_instruction=None):
         return "Erro: GOOGLE_API_KEY não configurada no arquivo .env"
     try:      
         # 1. Busca o contexto a partir dos 4 trechos mais relevantes      
-        docs = search_context(user_query, k=4)
+        docs = search_context(user_query, k=4, collection_name=collection_name)
         if docs:
             context_text = "\n\n".join([doc.page_content for doc in docs])
             sources = list(set([doc.metadata.get('source', 'Desconhecido') for doc in docs]))
