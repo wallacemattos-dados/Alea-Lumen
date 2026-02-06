@@ -33,7 +33,7 @@ def get_vectorstore(collection_name="corporate_docs"):
 
   return vectorstore
 
-def add_documents_to_db(texts, metadatas=None):
+def add_documents_to_db(texts, metadatas=None, collection_name="corporate_docs"):
   '''
     Recebe uma lista de textos e salva no banco.
   '''

@@ -1,22 +1,18 @@
-from __future__ import annotations
+import streamlit as st
+from ui.chat_ui import exibir_chat
+from ui.admin_ui import exibir_admin
 
-import sys
-from pathlib import Path
+st.set_page_config(page_title="Alea-Lumen Multi-Agent", page_icon="🦁", layout="wide")
 
+def main():
+    # Sidebar de Navegação
+    st.sidebar.title("🦁 Alea-Lumen")
+    page = st.sidebar.radio("Navegação", ["💬 Chat com Agentes", "⚙️ Admin / Treinamento"])
 
-def _ensure_project_root_on_path() -> None:
-    root = Path(__file__).resolve().parent
-    root_str = str(root)
-    if root_str not in sys.path:
-        sys.path.insert(0, root_str)
-
-
-def main() -> None:
-    _ensure_project_root_on_path()
-    from ui.chat_ui import main as chat_main
-
-    chat_main()
-
+    if page == "💬 Chat com Agentes":
+        exibir_chat()
+    else:
+        exibir_admin()
 
 if __name__ == "__main__":
     main()
