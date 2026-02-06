@@ -2,37 +2,33 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import sys
+import json
 from pathlib import Path
+from ui.common import guard_role
 
 # Adicionar o diretório raiz ao path para imports (boas práticas)
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-
-# Tenta importar serviços existentes (Contadores de Usuários)
-# Se não existirem, o código não quebra.
-try:
-    from services.contadores import (
-        show_sector_users_table,
-        show_total_users_table,
-        show_audit_users_table
-    )
-except ImportError:
-    # Fallback caso o arquivo contadores.py não exista ainda
-    def show_sector_users_table(): return []
-    def show_total_users_table(): return []
-    def show_audit_users_table(): return []
-
-# Importações dos Novos Serviços Refatorados
-from services.log_service import get_compliance_dataframe, get_top_topics_text
+from services.auth_service import require_auth
+from services.contadores import (
+    show_sector_users_table,
+    show_total_users_table,
+    show_audit_users_table
+)
+from services.log_service import get_logs_dataframe, get_top_topics_text
 from services.llm_service import get_ai_response
 
 
-def exibir_compliance():
-    """
-    Renderiza o Painel de Compliance.
-    Nota: Removemos st.set_page_config pois esta função é chamada pelo app.py principal.
-    """
+def main():
+    guard_role("COMPLIANCE")
+
+    """Função principal da tela de compliance"""
+    st.set_page_config(
+        page_title="Compliance e Governança",
+        page_icon="🔐",
+        layout="wide"
+    )
     
     st.title("🛡️ Painel de Compliance e Governança")
     st.markdown("### Monitoramento de uso, auditoria ética e proteção de dados (LGPD)")
@@ -157,45 +153,4 @@ def exibir_compliance():
         # Ela já contém: Data, Usuário, Setor, Agente, Teor, Anexos, Tokens
         st.dataframe(df_logs, use_container_width=True, hide_index=True)
     else:
-        st.info("Nenhuma interação registrada ainda.")
-
-    st.markdown("---")
-
-    # ===== SEÇÃO 5: GESTÃO DE USUÁRIOS (LEGADO/ADMIN) =====
-    # Mantido do seu código original para mostrar dados de cadastro
-    with st.expander("👤 Dados de Cadastro e Ações Administrativas (Admin)"):
-        st.subheader("Usuários por Setor")
-        try:
-            sector_data = show_sector_users_table()
-            if sector_data:
-                st.dataframe(pd.DataFrame(sector_data), use_container_width=True)
-            else:
-                st.write("Sem dados de setores.")
-        except Exception:
-            st.write("Módulo de contadores não disponível.")
-
-        st.divider()
-
-        st.subheader("Logs de Ações Administrativas")
-        try:
-            audit_data = show_audit_users_table()
-            if audit_data:
-                df_audit = pd.DataFrame(audit_data)
-                # Renomear para ficar bonito
-                rename_map = {
-                    'id': 'ID', 'user_id_admin': 'Admin', 'user_id_target': 'Alvo',
-                    'action': 'Ação', 'details': 'Detalhes', 'created_at': 'Data'
-                }
-                # Renomeia apenas colunas que existem
-                df_audit = df_audit.rename(columns={k:v for k,v in rename_map.items() if k in df_audit.columns})
-                st.dataframe(df_audit, use_container_width=True)
-            else:
-                st.write("Sem ações administrativas registradas.")
-        except Exception:
-            st.write("Logs administrativos indisponíveis.")
-
-# Bloco para teste isolado (opcional)
-if __name__ == "__main__":
-    # Simula o app.py chamando a função
-    st.set_page_config(layout="wide")
-    exibir_compliance()
+        st.info("Nenhuma interação registrada ainda")
