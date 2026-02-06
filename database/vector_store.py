@@ -2,6 +2,8 @@ import getpass
 import os
 from dotenv import load_dotenv
 import shutil
+import time
+import gc
 import chromadb
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
@@ -11,12 +13,12 @@ PERSIST_DIRECTORY = "./chroma_db"
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 
-def get_vectorstore():
+def get_vectorstore(collection_name="corporate_docs"):
   """
     Inicializa ou carrega o banco de dados vetorial (ChromaDB). Usando modelo local
     Não precisa de API Key, não tem limite de cota, funciona offline.
     """
-  print(f"Carregando modelo de Embeddings Local")
+  print(f"Acessando memória: {collection_name}...")
 
   embedding_function = HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2"
@@ -24,7 +26,7 @@ def get_vectorstore():
 
 
   vectorstore = Chroma(
-    collection_name="corporate_docs",
+    collection_name=collection_name,
     embedding_function=embedding_function,
     persist_directory=PERSIST_DIRECTORY
   )
@@ -36,7 +38,8 @@ def add_documents_to_db(texts, metadatas=None):
     Recebe uma lista de textos e salva no banco.
   '''
   try:
-        db = get_vectorstore()
+        print(f"🔌 Salvando na coleção '{collection_name}'...")
+        db = get_vectorstore(collection_name)
         
         # Se não houver metadados, cria lista vazia para evitar erro
         if metadatas is None:
@@ -56,22 +59,29 @@ def add_documents_to_db(texts, metadatas=None):
         print(f"Erro ao adicionar documentos: {e}")
         return False
   
-def search_context(query, k=4):
+def search_context(query, k=4, collection_name="corporate_docs"):
   '''
-  Busca os 4 trechos mais parecidos com a pergunta do usuário
+  Busca os 4
+    trechos mais parecidos com a pergunta do usuário
   '''
   try:
-        db = get_vectorstore()
+        db = get_vectorstore(collection_name)
         results = db.similarity_search(query, k=k)
         return results
   except Exception as e:
       print(f"Erro na busca vetorial: {e}")
       return []
   
-def clear_database():
+def clear_collection():
     '''
     Utilitário: apaga o banco para resetar dados.
     '''
-    if os.path.exists(PERSIST_DIRECTORY):
-        shutil.rmtree(PERSIST_DIRECTORY)
-        print("Banco de dados limpo")
+    try:
+        gc.collect()
+        db = get_vectorstore(collection_name)
+        db.delete_collection()
+        print(f"Coleção {collection_name} limpa.")
+        return True
+    except Exception as e:
+        print(f"Erro ao limpar coleção: {e}")
+        return False
