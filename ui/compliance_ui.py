@@ -3,13 +3,15 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import sys
+import json
 from pathlib import Path
+from ui.common import guard_role
 
 # Adicionar o diretório raiz ao path para imports
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-
+from services.auth_service import require_auth
 from services.contadores import (
     show_sector_users_table,
     show_total_users_table,
@@ -20,6 +22,8 @@ from services.llm_service import get_ai_response
 
 
 def main():
+    guard_role("COMPLIANCE")
+
     """Função principal da tela de compliance"""
     st.set_page_config(
         page_title="Compliance e Governança",
@@ -171,39 +175,3 @@ def main():
             st.error(f"Erro ao carregar registro detalhado: {e}")
     else:
         st.info("Nenhuma interação registrada ainda")
-
-
-if __name__ == "__main__":
-    main()
-
-#------------------------------------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
