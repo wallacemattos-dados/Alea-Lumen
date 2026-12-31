@@ -30,9 +30,59 @@ def save_agents(agents_data):
     with open(AGENTS_FILE, "w", encoding="utf-8") as f:
         json.dump(agents_data, f, indent=4, ensure_ascii=False)
 
-def create_agent(agent_id, name, role, system_prompt):
+def normalize_sectors(sectors) -> list[str]:
+    """Aceita lista ou texto separado por vírgula e devolve setores sem vazios nem repetidos."""
+    if not sectors:
+        return []
+    if isinstance(sectors, str):
+        sectors = sectors.split(",")
+    vistos, resultado = set(), []
+    for setor in sectors:
+        limpo = str(setor).strip()
+        if limpo and limpo.lower() not in vistos:
+            vistos.add(limpo.lower())
+            resultado.append(limpo)
+    return resultado
+
+
+def can_access_agent(agent: dict, role: str | None, sector: str | None) -> bool:
+    """Regra de acesso a um agente.
+
+    - ADMIN acessa todos.
+    - Agente sem `allowed_sectors` (ausente ou vazio) fica aberto a qualquer usuário logado.
+    - Caso contrário, o setor do usuário precisa estar na lista (sem diferenciar maiúsculas).
+    """
+    if role == "ADMIN":
+        return True
+    allowed = normalize_sectors(agent.get("allowed_sectors"))
+    if not allowed:
+        return True
+    return bool(sector) and sector.strip().lower() in {a.lower() for a in allowed}
+
+
+def agents_for_user(role: str | None, sector: str | None) -> dict:
+    """Agentes que o usuário pode usar."""
+    return {
+        agent_id: data
+        for agent_id, data in load_agents().items()
+        if can_access_agent(data, role, sector)
+    }
+
+
+def set_agent_sectors(agent_id, sectors) -> bool:
+    """Define os setores com acesso ao agente. Lista vazia = aberto a todos."""
+    agents = load_agents()
+    if agent_id not in agents:
+        return False
+    agents[agent_id]["allowed_sectors"] = normalize_sectors(sectors)
+    save_agents(agents)
+    return True
+
+
+def create_agent(agent_id, name, role, system_prompt, allowed_sectors=None):
     """
     Cria um novo agente e salva no arquivo.
+    `allowed_sectors`: setores com acesso; vazio = aberto a todos os usuários logados.
     """
     agents = load_agents()
     
@@ -44,7 +94,8 @@ def create_agent(agent_id, name, role, system_prompt):
         "name": name,
         "role": role,
         "system_prompt": system_prompt,
-        "collection_name": collection_name
+        "collection_name": collection_name,
+        "allowed_sectors": normalize_sectors(allowed_sectors)
     }
     
     save_agents(agents)

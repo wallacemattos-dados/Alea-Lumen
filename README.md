@@ -1,195 +1,103 @@
-# 🦁 Alea-lumen | Corporate AI Playground
+# Alea-Lumen — Playground corporativo de IA com RAG, controle de acesso e auditoria
 
-> **Versão:** 1.0.0 (MVP)  
-> **Sprint:** 4 Dias  
-> **Stack:** Python + Streamlit + OpenAI
+Aplicação web em que cada setor de uma empresa conversa com **agentes de IA** que respondem a partir dos documentos (PDF) cadastrados para aquele agente, com login, papéis, acesso por setor e registro de uso para compliance.
 
-Bem-vindo ao repositório oficial do **Alea-lumen**.
-Esta plataforma é um *playground* corporativo seguro que permite aos colaboradores utilizarem IA (LLMs) com contexto da empresa, garantindo **compliance** (auditoria), **controle de custos** e **gestão de acessos**.
+> Projeto desenvolvido em equipe durante um MVP de 4 dias, com fluxo de branches e pull requests rastreado no Jira (ver [CONTRIBUTING.md](CONTRIBUTING.md)).
 
----
+**Stack:** Python · Streamlit · LangChain · Gemini 2.5 Flash · ChromaDB · Embeddings `all-MiniLM-L6-v2` · SQLite · JWT + bcrypt · Plotly · pytest
 
-## 🚀 Visão Geral da Arquitetura
+## O que ele faz
 
-O projeto utiliza uma arquitetura **Monolítica Modular** para facilitar o desenvolvimento rápido. Não separamos Frontend e Backend; tudo roda junto via Streamlit.
+- **Agentes especialistas:** o administrador cria agentes (nome, função, prompt de sistema), cada um com a sua própria coleção vetorial.
+- **RAG sobre PDFs:** o admin envia PDFs para um agente; o texto é extraído, dividido em trechos, indexado e consultado a cada pergunta.
+- **Acesso por setor:** cada agente pode ser restrito a setores específicos. Agente sem setores definidos fica aberto a qualquer usuário logado. O admin vê todos.
+- **Login e papéis:** `ADMIN`, `NORMAL` e `COMPLIANCE`. Senhas com bcrypt; sessão com JWT (expiração, emissor e claims obrigatórias validados).
+- **Auditoria:** cada interação (usuário, setor, agente, pergunta, resposta, arquivos de contexto e tokens estimados) é gravada; o papel `COMPLIANCE` vê o painel com gastos por setor e por agente e pode pedir uma análise de riscos feita por IA.
 
-* **Frontend & Backend:** [Streamlit](https://streamlit.io/)
-* **Inteligência (LLM):** OpenAI/Gemini API + LangChain
-* **Banco de Dados (Relacional):** SQLite (Local - para usuários/logs)
-* **Banco de Dados (Vetorial):** ChromaDB (Local - para documentos/RAG)
+## Arquitetura
 
----
-
-## 📂 Estrutura de Pastas (Onde trabalhar?)
-
-Para evitar conflitos, cada desenvolvedor é responsável por uma pasta específica. **Não edite arquivos fora da sua responsabilidade sem avisar a equipe.**
-
-```text
-alea-lumen/
-│
-├── .gitignore             # Arquivos ignorados pelo Git (NUNCA remova .env daqui)
-├── requirements.txt       # Lista de bibliotecas do projeto
-├── README.md              # Este arquivo
-├── app.py                 # 🏁 Ponto de Entrada (Roteador de Telas)
-│
-├── config/                # Configurações Globais
-│   └── settings.py        # Carrega variáveis de ambiente (.env)
-│
-├── database/              # Persistência de Dados
-│   ├── init_db.py         # Script para criar tabelas iniciais (Rodar 1x)
-│   ├── connection.py      # Conexão com SQLite
-│   └── vector_store.py    # 🧠 Lógica do ChromaDB (Dev 1)
-│
-├── services/              # Regras de Negócio (O "Cérebro")
-│   ├── auth_service.py    # 🔐 Login e Permissões (Dev 2)
-│   ├── llm_service.py     # 🤖 Chamadas à OpenAI (Dev 1)
-│   ├── document_service.py# 📄 Processamento de PDF (Dev 1)
-│   └── audit_service.py   # 📊 Logs e Custos (Dev 4)
-│
-├── ui/                    # Interface Visual (Telas)
-│   ├── login_ui.py        # Tela de Login (Dev 2)
-│   ├── chat_ui.py         # 💬 Tela de Chat Principal (Dev 3)
-│   ├── admin_ui.py        # Painel Admin (Dev 2)
-│   └── compliance_ui.py   # Dashboard Auditoria (Dev 4)
-│
-└── utils/                 # Funções auxiliares genéricas
-    └── helpers.py         # Formatadores de texto, validadores, etc.
+```mermaid
+flowchart LR
+  A[Admin envia PDF] --> B[pypdf: extração]
+  B --> C["Chunking 1000 / 100"]
+  C --> D["Embeddings all-MiniLM-L6-v2"]
+  D --> E[("ChromaDB: 1 coleção por agente")]
+  U[Usuário] --> L[Login JWT] --> F[Chat Streamlit]
+  F --> G["Busca top-4"]
+  E --> G
+  G --> H["Prompt + contexto"] --> I[Gemini 2.5 Flash] --> F
+  F --> J[("SQLite: interações e tokens")] --> K[Painel de Compliance]
 ```
 
-## ⚙️ Instalação e Setup (Passo a Passo)
+| Etapa | Implementação | Arquivo |
+|---|---|---|
+| Ingestão | PDF com texto, via `pypdf` (sem OCR); somente o admin envia | `services/document_service.py` |
+| Chunking | `RecursiveCharacterTextSplitter`, 1000 caracteres, overlap 100 | `services/document_service.py` |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (HuggingFace) | `database/vector_store.py` |
+| Vector store | ChromaDB local em `./chroma_db`, uma coleção por agente | `database/vector_store.py` |
+| Retrieval | `similarity_search`, k = 4 | `database/vector_store.py` |
+| Geração | `gemini-2.5-flash`, temperatura 0.2, via LangChain; as fontes (nomes dos arquivos) são anexadas à resposta | `services/llm_service.py` |
+| Agentes e acesso | `agents_config.json`; `allowed_sectors` por agente | `services/agent_service.py` |
+| Autenticação | bcrypt + JWT | `services/auth_service.py` |
+| Auditoria | tabela `interactions` (tokens estimados em `len(texto)/4`) | `services/log_service.py` |
 
-Siga estes passos rigorosamente na primeira vez que baixar o projeto.
+Fluxo de dependências: `ui` → `services` → `database`.
 
-### 1. Clonar o Repositório
+## Como rodar
+
+Requisitos: Python 3.11+ e uma chave do [Google AI Studio](https://aistudio.google.com/apikey). A primeira execução baixa o modelo de embeddings e instala o PyTorch como dependência, então leva alguns minutos.
 
 ```bash
-git clone [https://github.com/SEU_USUARIO/alea-lumen.git](https://github.com/SEU_USUARIO/alea-lumen.git)
-cd alea-lumen
-
-```
-
-### 2. Criar Ambiente Virtual (Recomendado)
-
-Isso evita bugs com versões do Python.
-
-```bash
-# Windows
+git clone https://github.com/wallacemattos-dados/Alea-Lumen.git
+cd Alea-Lumen
 python -m venv venv
-.\venv\Scripts\activate
-
-# Mac/Linux
-python3 -m venv venv
-source venv/bin/activate
-
-```
-
-### 3. Instalar Dependências
-
-```bash
+source venv/bin/activate        # Windows: .\venv\Scripts\activate
 pip install -r requirements.txt
-
+cp .env.example .env            # Windows: copy .env.example .env
 ```
 
-### 4. Configurar Variáveis de Ambiente
+Edite o `.env`:
 
-1. Crie um arquivo chamado `.env` na raiz do projeto (copie o modelo abaixo).
-2. **IMPORTANTE:** Nunca suba este arquivo para o GitHub.
-
-**Conteúdo do `.env`:**
-
-```ini
-GOOGLE_API_KEY="AIzaSy..."
-ADMIN_DEFAULT_PASS="admin123"
-
-```
-
-### 5. Inicializar o Banco de Dados
-
-Rode este script uma única vez para criar as tabelas de Usuários e Logs vazias:
+| Variável | Obrigatória | Para quê |
+|---|---|---|
+| `GOOGLE_API_KEY` | sim | chave do Gemini |
+| `JWT_SECRET_KEY` | sim | segredo dos tokens; gere com `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | no primeiro uso | cria o administrador inicial (senha com 8+ caracteres) |
+| `JWT_ALGORITHM`, `JWT_ISSUER`, `JWT_TOKEN_TTL_HOURS` | não | padrões: `HS256`, `alea-lumen-auth`, `8` |
 
 ```bash
-python database/init_db.py
-
+python -m database.init_db      # cria as tabelas e o admin definido no .env
+streamlit run app.py            # http://localhost:8501
 ```
 
-### 6. Rodar o Projeto
+Não existe usuário nem senha padrão. Sem `ADMIN_EMAIL`/`ADMIN_PASSWORD`, crie o admin com:
+`python -m database.create_user --nivel 0 --usuario NOME --email EMAIL --setor SETOR`.
+
+**Primeiros passos:** entre como admin → aba *Usuários* (crie usuários e informe o setor de cada um) → aba *Agentes* (crie um agente, defina os setores com acesso e envie um PDF) → entre como usuário do setor e pergunte.
+
+Bancos criados antes desta versão que tenham o admin antigo `Admin`/`Admin`: troque essa senha ou apague o usuário. Rodar `python -m database.init_db` de novo adiciona as tabelas novas sem apagar dados.
+
+## Testes
 
 ```bash
-streamlit run app.py
-
+pip install -r requirements-dev.txt
+python -m pytest -q
 ```
 
-O navegador abrirá automaticamente em `http://localhost:8501`.
+Cobrem criação do esquema, ausência de admin padrão, login com setor no token, auditoria e a regra de acesso a agentes por setor. Não chamam a API do Gemini.
 
----
+## Limitações conhecidas
 
-## 🤝 Fluxo de Trabalho e Git (Regras de Ouro)
+- Sem avaliação do RAG (nenhum conjunto de perguntas ou métrica de acerto) e sem testes de ponta a ponta.
+- Embeddings focados em inglês; sem reranking, limiar de similaridade ou busca híbrida; sem histórico de conversa enviado ao modelo.
+- O modelo de embeddings é carregado a cada consulta e a cada ingestão (sem cache).
+- Só PDF com texto. Sem OCR.
+- Tudo roda no Streamlit: não há API REST, Docker, CI nem deploy público.
+- Perguntas e respostas ficam em texto puro no SQLite, sem política de retenção (atenção à LGPD).
+- A restrição por setor vale para a interface; as coleções vetoriais em si não têm controle de acesso próprio.
+- `services/audit_service.py` usa um preço por token fixo no código e não é chamado pelo app.
+- `ui/alea-lumen---csv-chat/` é um protótipo em React gerado no AI Studio, não integrado ao app.
 
-Como temos apenas **4 dias**, a organização é vital. Siga o fluxo abaixo:
+## Equipe
 
-### 1. Branches (Ramos)
-
-* **`main`**: ⛔ **PROIBIDO COMMIT DIRETO**. Apenas código pronto e testado entra aqui.
-* **`develop`**: Branch de integração diária.
-* **`feature/SCRUM-ID`**: Onde você trabalha.
-
-### 2. Padrão de Nomes (Jira Integration)
-
-Use sempre o ID do card do Jira para rastreabilidade.
-
-* **Nome da Branch:** `feature/SCRUM-5-banco-vetorial`
-* **Mensagem de Commit:** `feat(SCRUM-5): implementa conexão com chromadb`
-
-### 3. Rotina Diária do Desenvolvedor
-
-**☕ De Manhã (Antes de codar):**
-Garanta que você tem a versão mais atual do projeto.
-
-```bash
-git checkout develop
-git pull origin develop
-git checkout -b feature/SCRUM-X-minha-tarefa
-
-```
-
-**✅ Ao Terminar uma Task:**
-
-1. Verifique se o código roda sem erros.
-2. Commit e Push:
-```bash
-git add .
-git commit -m "feat(SCRUM-X): finalizei tal funcionalidade"
-git push origin feature/SCRUM-X-minha-tarefa
-
-```
-
-
-3. Vá ao GitHub e abra um **Pull Request (PR)** da sua branch para a `develop`.
-4. Avise no grupo: *"PR da Task X aberto, alguém revisa?"*
-
----
-
-## 🛠️ Definição de Pronto (Definition of Done)
-
-Uma tarefa só é considerada **PRONTA** quando:
-
-1. Funciona na máquina local sem erros no terminal.
-2. Não quebra o fluxo de outras áreas (ex: Login continua funcionando).
-3. O código foi enviado via Pull Request e aprovado por 1 colega.
-4. A tarefa foi movida para **Done** no Jira.
-
----
-
-## 🆘 Troubleshooting (Deu erro?)
-
-* **`ModuleNotFoundError`**: Você esqueceu de ativar a `venv` ou de rodar o `pip install -r requirements.txt`.
-* **`OpenAIError`**: Verifique se sua API Key no arquivo `.env` está correta e se você tem créditos na plataforma.
-* **Erro de Importação Circular**: Evite importar `services` dentro de `ui` e depois `ui` dentro de `services`. Mantenha o fluxo em uma direção só (UI -> Services -> Database).
-
----
-
-**🦁 Alea-lumen Team | Foco na entrega!**
-
-```
-
-```
+Wallace Mattos ([@wallacemattos-dados](https://github.com/wallacemattos-dados)), Amir Albuquerque, josilago888-eng e GuilhermeLossio, conforme o histórico do Git.

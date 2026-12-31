@@ -15,6 +15,7 @@ def create_token(user: dict) -> str:
         "usuario": user["usuario"],
         "email": user["email"],
         "role": user["role"],
+        "setor": user.get("setor"),
         "iss": ISSUER,
         "iat": now,
         "exp": now + datetime.timedelta(hours=TOKEN_TTL_HOURS)  # Expira em 24 horas
@@ -55,7 +56,7 @@ def log_error(action: str, message: str, details: str = None, token: str = None)
 
 def audit_event(action: str, user_id_target: int, details: dict | None = None, token: str | None = None, user_id_admin: int | None = None):
     """
-    Registra eventos de auditoria (CRUD de users) na tabela users.
+    Registra eventos de auditoria (CRUD de users) na tabela user_audit.
     - user_id_admin: quem executou (admin). Se não for passado, tenta extrair do token.
     - user_id_target: usuário afetado pela ação.
     - action: ex: users.create / users.update / users.delete
@@ -73,7 +74,7 @@ def audit_event(action: str, user_id_target: int, details: dict | None = None, t
 
         with connection.get_connection() as conn:
             conn.execute("""
-                INSERT INTO users (user_id_admin, user_id_target, action, details, created_at)
+                INSERT INTO user_audit (user_id_admin, user_id_target, action, details, created_at)
                 VALUES (?, ?, ?, ?, ?)
             """, (actor_id, user_id_target, action, details_str, datetime.datetime.now()))
             conn.commit()
@@ -147,7 +148,8 @@ def login(email: str, password: str):
             "id": user["id"],
             "usuario": user["usuario"],
             "email": user["email"],
-            "role": role
+            "role": role,
+            "setor": user["setor"]
         }
         # Criamos o TOKEN
         token = create_token(user_data)

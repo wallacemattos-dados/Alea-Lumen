@@ -13,10 +13,12 @@ langchain-huggingface
 # --- Processamento de Documentos (RAG) ---
 langchain==0.3.14          # Facilita a leitura e "quebra" dos textos (Task 1.2)
 langchain-community==0.3.14 # Ferramentas extras do LangChain
+langchain-text-splitters>=0.3.4,<0.4  # RecursiveCharacterTextSplitter (chunking)
 pypdf==5.1.0               # Para ler arquivos PDF (Task 1.2)
 
 # --- Utilitários & Segurança ---
 python-dotenv==1.0.1       # Para ler a API Key do arquivo .env (Segurança)
 bcrypt==4.2.1              # Para criptografar as senhas dos usuários (Task 3.1)
+PyJWT>=2.8,<3              # Tokens JWT de sessão (services/auth_service.py)
 pandas==2.2.3              # Para gerar tabelas e relatórios de auditoria (Task 5.2)
 plotly==6.0.0              # Para gráficos bonitos no Dashboard (Task 6.2)

@@ -3,7 +3,7 @@ import streamlit as st
 
 from ui.common import guard_role, parse, NIVEL_LABEL
 from services.auth_service import listar_usuarios, criar_usuario, atualizar_usuario, deletar_usuario
-from services.agent_service import create_agent, load_agents, delete_agent
+from services.agent_service import create_agent, load_agents, delete_agent, set_agent_sectors, normalize_sectors
 from services.document_service import process_uploaded_file
 from database.vector_store import clear_collection
 
@@ -115,11 +115,15 @@ def exibir_admin():
                     "Persona / Instruções (Prompt do Sistema)",
                     placeholder="Você é um advogado sênior. Responda apenas baseando-se nas cláusulas..."
                 )
+                new_sectors = st.text_input(
+                    "Setores com acesso (separados por vírgula)",
+                    placeholder="Jurídico, Diretoria. Vazio = todos os usuários",
+                )
 
                 submitted = st.form_submit_button("Criar Agente", type="primary")
                 if submitted:
                     if new_name and new_id and new_prompt:
-                        create_agent(new_id, new_name, new_role, new_prompt)
+                        create_agent(new_id, new_name, new_role, new_prompt, new_sectors)
                         st.success(f"Agente {new_name} criado!")
                         st.rerun()
                     else:
@@ -145,6 +149,17 @@ def exibir_admin():
 
             st.info(f"🤖 **{agent_data['name']}** - {agent_data['role']}")
             st.caption(f"Prompt: {agent_data['system_prompt'][:100]}...")
+
+            current_sectors = normalize_sectors(agent_data.get("allowed_sectors"))
+            sectors_input = st.text_input(
+                "Setores com acesso (separados por vírgula; vazio = todos)",
+                value=", ".join(current_sectors),
+                key=f"sectors_{selected_agent_id}",
+            )
+            if st.button("Salvar acesso", key=f"save_sectors_{selected_agent_id}"):
+                set_agent_sectors(selected_agent_id, sectors_input)
+                st.success("Acesso atualizado.")
+                st.rerun()
 
             col_train, col_danger = st.columns(2)
 

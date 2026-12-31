@@ -1,33 +1,23 @@
 import streamlit as st
 import time
 from services.llm_service import get_ai_response
-from services.agent_service import load_agents
+from services.agent_service import agents_for_user, can_access_agent
 
 def exibir_chat():
     st.header("💬 Chat Corporativo")
 
     # --- 1. IDENTIFICAÇÃO DO USUÁRIO (CONTEXTO) ---
-    # Tenta pegar os dados reais do login (se auth estiver implementado)
-    user_session = st.session_state.get("user", {})
-    
-    # Se não houver login real, usamos valores de "Convidado" para não quebrar o log
-    # (Ou você pode manter os inputs na sidebar para teste manual, como deixei comentado abaixo)
-    user_id = user_session.get("id", None) 
+    # O login grava os dados em st.session_state["user_info"] (ver ui/login_page.py).
+    user_session = st.session_state.get("user_info") or {}
+    user_id = user_session.get("id")
     user_name = user_session.get("usuario", "Convidado")
-    user_sector = user_session.get("role", "Geral") # Ou 'setor' se estiver no dict do user
+    user_role = user_session.get("role")
+    user_sector = user_session.get("setor") or "Geral"
 
-    # --- DEBUG/SIMULAÇÃO (Opcional: Descomente se quiser testar setores sem fazer login) ---
-    # with st.sidebar:
-    #     st.divider()
-    #     st.caption("👤 Simulação de Identidade")
-    #     user_name = st.text_input("Nome", user_name)
-    #     user_sector = st.selectbox("Setor", ["TI", "RH", "Financeiro", "Jurídico"], index=0)
-    # -------------------------------------------------------------------------------------
-
-    # --- 2. SELEÇÃO DO AGENTE ---
-    agents = load_agents()
+    # --- 2. SELEÇÃO DO AGENTE (somente os liberados para o setor do usuário) ---
+    agents = agents_for_user(user_role, user_sector)
     if not agents:
-        st.error("⚠️ Nenhum agente configurado. Vá na aba 'Admin' para criar um.")
+        st.error("⚠️ Nenhum agente disponível para o seu setor. Peça a um administrador.")
         return
 
     # Mapeia ID -> Nome para o Selectbox
@@ -45,6 +35,9 @@ def exibir_chat():
     
     # Recupera os dados completos do agente escolhido
     current_agent = agents[selected_agent_id]
+    if not can_access_agent(current_agent, user_role, user_sector):
+        st.error("Acesso negado a este agente.")
+        return
     
     with col_info:
         # Mostra cargo/função do agente
