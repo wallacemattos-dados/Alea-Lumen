@@ -5,21 +5,180 @@ from database.vector_store import add_documents_to_db
 import json
 from collections import defaultdict
 import datetime
+from database import connection
+
+def process_uploaded_file(uploaded_file, collection_name="corporate_docs"):
+    '''
+    Lê um arquivo em PDF, extrai o texto e salva na coleção específica do agente.
+    '''
+    try:
+        # 1. Extração de Texto do PDF
+        pdf_reader = PdfReader(uploaded_file)
+        text = "" 
+        
+        for page in pdf_reader.pages:
+            page_text = page.extract_text()
+            if page_text:
+                text += page_text + "\n"
+        
+        print(f"DEBUG: Texto extraído com {len(text)} caracteres.")
+
+        if not text.strip():
+            return {"status": "error", "message": "O PDF parece estar vazio ou é uma imagem."}
+        
+        # 2. Divisor de Texto
+        text_splitter = RecursiveCharacterTextSplitter(
+            chunk_size=1000,
+            chunk_overlap=100,
+            separators=["\n\n", "\n", ". ", " ", ""]
+        )
+        chunks = text_splitter.split_text(text)
+        
+        if not chunks:
+            return {"status": "error", "message": "Não foi possível dividir o texto."}
+        
+        # 3. Prepara Metadados
+        filename = getattr(uploaded_file, 'name', 'arquivo_upload.pdf')
+        metadatas = [{"source": filename, "chunk_index": i} for i in range(len(chunks))]
+
+        # 4. Salvar no Banco (PASSANDO O NOME DA COLEÇÃO)
+        # --- MUDANÇA AQUI: Repassamos o collection_name para o banco ---
+        success = add_documents_to_db(chunks, metadatas, collection_name=collection_name)
+
+        if success:
+            return {
+                "status": "success",
+                "message": f"Processado com Sucesso!",
+                "details": f"Arquivo '{filename}' salvo na memória '{collection_name}'."
+            }
+        else:
+            return {"status": "error", "message": "Falha ao salvar no banco de dados."}
+
+    except Exception as e:
+        return {"status": "error", "message": f"Erro interno: {str(e)}"}
+
+
+# ====== FUNÇÕES PARA OBTER DADOS DOS USUÁRIOS ======
+
+def get_user_info(user_id):
+    """
+    Retorna informações do usuário pelo ID.
+   
+    Args:
+        user_id: ID do usuário
+       
+    Returns:
+        dict com 'nome' (email) e 'setor', ou None se não encontrado
+    """
+    conn = connection.get_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT email, setor FROM users WHERE id = ?", (user_id,))
+    user = cursor.fetchone()
+    conn.close()
+   
+    if user:
+        return {
+            "nome": user[0],  # email
+            "setor": user[1]
+        }
+    return None
+
+
+
+
+def get_all_users():
+    """
+    Retorna todos os usuários do banco de dados.
+   
+    Returns:
+        Lista de dicts com 'id', 'nome' (email) e 'setor'
+    """
+    conn = connection.get_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, email, setor FROM users")
+    users = cursor.fetchall()
+    conn.close()
+   
+    return [{"id": u[0], "nome": u[1], "setor": u[2]} for u in users]
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+# Rankeando os setores com mais usuários da Alea-Lumen
+# Vamos mostar em uma tabela os setores com mais usuários da Alea-Lumen
+
+
+def get_users_by_sector_ranking():
+    """
+    Retorna ranking dos setores com mais usuários.
+   
+    Returns:
+        Lista de dicts com 'setor', 'total_usuarios' e 'ranking'
+    """
+    conn = connection.get_connection()
+    cursor = conn.cursor()
+   
+    # Contar usuários por setor e ordenar decrescente
+    cursor.execute("""
+        SELECT setor, COUNT(*) as total_usuarios
+        FROM users
+        GROUP BY setor
+        ORDER BY total_usuarios DESC
+    """)
+   
+    sectors = cursor.fetchall()
+    conn.close()
+   
+    # Criar lista com ranking
+    ranking_data = [
+        {
+            "ranking": idx + 1,
+            "setor": s[0],
+            "total_usuarios": s[1]
+        }
+        for idx, s in enumerate(sectors)
+    ]
+   
+    return ranking_data
+
+
+
+
+def show_sector_users_table():
+    """
+    Exibe tabela formatada dos setores com mais usuários.
+    """
+    ranking = get_users_by_sector_ranking()
+   
+    print("\n" + "=" * 70)
+    print("RANKING DE USUÁRIOS POR SETOR")
+    print("=" * 70)
+    print(f"{'RANKING':<10} {'SETOR':<30} {'TOTAL DE USUÁRIOS':<20}")
+    print("-" * 70)
+   
+    for item in ranking:
+        print(f"{item['ranking']:<10} {item['setor']:<30} {item['total_usuarios']:<20}")
+   
+    print("=" * 70)
+    print(f"Total geral de usuários: {sum(item['total_usuarios'] for item in ranking)}")
+    print("=" * 70 + "\n")
+   
+    return ranking
+#----------------------------------------------------------------------------------------------------------------------------
+
+# ====== SISTEMA DE AUDITORIA E ANALYTICS ======
 
 
 #Aqui nesse arquivo está sendo criado o banco de dados, ao qual as informações
 #para a auditoria estão sendo gravados.
 
-
 #----------------------------------------------------------------------------------------------------------------------------
-
-
 
 
 def log_interaction(user_id=None, context=None, response=None, attachments=None):
     """
     Registra os dados de interação para fins de observabilidade.
     """
+
 
     log_entry = {
         "timestamp": datetime.datetime.now().isoformat(),
@@ -34,15 +193,9 @@ def log_interaction(user_id=None, context=None, response=None, attachments=None)
     return log_entry
 #-----------------------------------------------------------------------------------------------------------------
 
-
-
-
 #Integrando a document_service com o sistema de analytics de contexto
 #Aqui estámos contabilizando os contextos acessados sem armazenar dados dos usuários
 #Estamos puxando os dados de llm_service.py para registrar as interações
-
-
-
 
 class ContextAnalytics:
     """
@@ -163,7 +316,6 @@ class ContextAnalytics:
 
 
 
-
 # Instância global para uso em toda a aplicação
 analytics = ContextAnalytics()
 
@@ -179,7 +331,6 @@ def track_context(context, user_id=None, response=None, attachments=None):
         track_context("contexto A", user_id="user123")
     """
     return analytics.record_context_access(context, user_id, response, attachments)
-
 
 
 
