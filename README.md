@@ -100,4 +100,4 @@ Cobrem criação do esquema, ausência de admin padrão, login com setor no toke
 
 ## Equipe
 
-Wallace Mattos ([@wallacemattos-dados](https://github.com/wallacemattos-dados)), Amir Albuquerque, josilago888-eng e GuilhermeLossio, conforme o histórico do Git.
+Irlan Wallace dos Santos Mattos ([@wallacemattos-dados](https://github.com/wallacemattos-dados)), Amir Albuquerque, josilago888-eng e GuilhermeLossio, conforme o histórico do Git.
