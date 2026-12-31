@@ -11,7 +11,7 @@ python eval/run_eval.py --model intfloat/multilingual-e5-base --prefix-q "query:
 ```
 Usa um Chroma temporário; não toca em `./chroma_db`. Resultados brutos (por pergunta) em `eval/results/`.
 
-## Dados (escritos pelo Claude, não são documentos reais)
+## Dados (escritos por IA, não são documentos reais)
 - `eval/corpus/`: 5 documentos fictícios em português da empresa inventada "Nimbus Logística" (férias, reembolso, segurança, contrato de entrega, FAQ), ~1.400 palavras no total.
 - `eval/questions.json`: 24 perguntas escritas à mão, quase todas parafraseadas (pouca palavra em comum com o texto), com a evidência literal que precisa estar no trecho recuperado.
 - Critério de acerto: algum trecho entre os k primeiros contém a evidência literal.
