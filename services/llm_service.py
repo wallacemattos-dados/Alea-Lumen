@@ -8,6 +8,9 @@ from services.log_service import log_interaction
 
 load_dotenv()
 
+# Modelo configurável por variável de ambiente (ver .env.example).
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+
 def get_ai_response(
     user_query: str, 
     system_instruction: str = None, 
@@ -45,7 +48,7 @@ def get_ai_response(
 
         # 2. IA: Gera Resposta
         llm = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",
+            model=GEMINI_MODEL,
             temperature=0.2,
             google_api_key=API_KEY
         )

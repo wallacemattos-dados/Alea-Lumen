@@ -1,0 +1,112 @@
+{
+ "model": "intfloat/multilingual-e5-small",
+ "chunk": 1000,
+ "overlap": 100,
+ "prod_config": false,
+ "n_questions": 24,
+ "n_chunks": 13,
+ "hit@1": 0.7083333333333334,
+ "hit@3": 0.9166666666666666,
+ "hit@4": 0.9166666666666666,
+ "mrr": 0.8222222222222221,
+ "index_seconds": 14.8,
+ "query_seconds_per_q": 0.016,
+ "rows": [
+  {
+   "q": "Quantos dias de férias posso dividir em um único bloco mínimo?",
+   "rank": 1
+  },
+  {
+   "q": "Com quanta antecedência preciso pedir as férias no sistema?",
+   "rank": 1
+  },
+  {
+   "q": "Posso trocar parte do meu descanso por dinheiro? Até quantos dias?",
+   "rank": 5
+  },
+  {
+   "q": "Quanto tempo dura o afastamento de quem acabou de ter filho, para o pai?",
+   "rank": 1
+  },
+  {
+   "q": "Quantos dias de folga tenho se eu me casar?",
+   "rank": 1
+  },
+  {
+   "q": "Por quanto tempo as horas extras acumuladas ficam válidas antes de serem pagas?",
+   "rank": 1
+  },
+  {
+   "q": "Qual o valor máximo que a empresa paga por noite de hotel numa cidade do interior?",
+   "rank": 1
+  },
+  {
+   "q": "Quanto posso gastar por dia com comida durante uma viagem?",
+   "rank": 1
+  },
+  {
+   "q": "Em quantos dias devo prestar contas depois de voltar de viagem?",
+   "rank": 1
+  },
+  {
+   "q": "A partir de que valor é obrigatório apresentar nota fiscal de um gasto?",
+   "rank": 2
+  },
+  {
+   "q": "Qual o teto do cartão corporativo por mês?",
+   "rank": 1
+  },
+  {
+   "q": "Com quantos dias de antecedência devo comprar a passagem aérea?",
+   "rank": 1
+  },
+  {
+   "q": "De quanto em quanto tempo preciso mudar minha senha do trabalho?",
+   "rank": 1
+  },
+  {
+   "q": "Posso receber o código de verificação em dois passos por mensagem de texto?",
+   "rank": 2
+  },
+  {
+   "q": "Em quanto tempo devo avisar o time de segurança se cair em um golpe de e-mail?",
+   "rank": 1
+  },
+  {
+   "q": "Por quanto tempo ficam guardadas as cópias de segurança mensais?",
+   "rank": 1
+  },
+  {
+   "q": "Posso usar o Wi-Fi de uma cafeteria para trabalhar sem proteção?",
+   "rank": 3
+  },
+  {
+   "q": "Quanto o cliente recebe de crédito por cada dia que a entrega atrasar?",
+   "rank": 2
+  },
+  {
+   "q": "Qual o valor máximo de indenização se uma caixa for perdida?",
+   "rank": 1
+  },
+  {
+   "q": "Quanto tempo de aviso é necessário para encerrar o contrato?",
+   "rank": 1
+  },
+  {
+   "q": "Vocês levam bichos de estimação?",
+   "rank": 5
+  },
+  {
+   "q": "Quantas vezes o entregador tenta antes de devolver o pacote?",
+   "rank": 1
+  },
+  {
+   "q": "Qual o horário do atendimento telefônico no fim de semana?",
+   "rank": 1
+  },
+  {
+   "q": "Quanto custa trocar o endereço de entrega depois do envio?",
+   "rank": 2
+  }
+ ]
+}
